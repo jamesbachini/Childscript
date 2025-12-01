@@ -33,13 +33,6 @@
       <div style="width:400px; margin: 20px auto;">
         Contact us at the following address:<br>
         <img src="img/mcambridge.png" />
-        <br><br>
-        Childscript is a project funded by:<br><br>
-        MCambridge Ltd<br>
-        21 Nightingale Way<br>
-        St Neots<br>
-        Cambridgeshire<br>
-        PE19 1UQ<br>
       </div>
 
 	  </div>
