@@ -93,7 +93,7 @@ target #whiteboard; onclick {
 
 target #mycode
 if get.load exists {
-	var stateObj = { foo: "bar" }; history.pushState(stateObj, "Childscript Whiteboard", "whiteboard.htm");
+	var stateObj = { foo: "bar" }; history.pushState(stateObj, "Childscript Whiteboard", "whiteboard.html");
 	setstring csFile 'examples/' + get.load + '.cs'
 	ajaxget rawcode $csFile
 	exCode = rawcode.split("\n").join("<br>\n").split('  ').join('\&nbsp\;\&nbsp\;').split('<img').join('\&lt\;img').split('<strong').join('\&lt\;strong'); // possibly more html that might be rendered in mycode box
@@ -101,7 +101,7 @@ if get.load exists {
 	sethtml $exCode
 	target #whiteboard
 } else if get.clear exists {
-	var stateObj = { foo: "bar" }; history.pushState(stateObj, "Childscript Whiteboard", "whiteboard.htm");
+	var stateObj = { foo: "bar" }; history.pushState(stateObj, "Childscript Whiteboard", "whiteboard.html");
 	start clearWhiteBoard
 } else {
 	start restoreSession
@@ -234,7 +234,7 @@ function recentlyPublished {
 			rcFile = comboArr[0];
 			rcRef = comboArr[1];
 			if (rcFile.length > 1) {
-				setstring rcHtml '<div class="recentlypublished"><strong>' + rcFile + '</strong> - <a href="http://childscript.com/code/index.htm?u=' + rcRef + '" target="_blank">http://childscript/code/index.htm?u=' + rcRef + '</a> - <a href="http://childscript.com/code/index.htm?u=' + rcRef + '" target="_blank">Web</a> | <a href="http://childscript.com/code/mobile.htm?u=' + rcRef + '" target="_blank">Mobile</a> | <a href="http://childscript.com/code/download.php?u=' + rcRef + '" target="_blank">Download</a></div>'
+				setstring rcHtml '<div class="recentlypublished"><strong>' + rcFile + '</strong> - <a href="http://childscript.com/code/index.html?u=' + rcRef + '" target="_blank">http://childscript/code/index.html?u=' + rcRef + '</a> - <a href="http://childscript.com/code/index.html?u=' + rcRef + '" target="_blank">Web</a> | <a href="http://childscript.com/code/mobile.html?u=' + rcRef + '" target="_blank">Mobile</a> | <a href="http://childscript.com/code/download.php?u=' + rcRef + '" target="_blank">Download</a></div>'
 				write $rcHtml
 			}
 		}
@@ -306,16 +306,16 @@ function publishWeb {
 	target #popupbox
 	display block
 	sethtml <div class="closebutton" onclick="hide('popupbox')">X</div><h2>Your page is on the web!</h2>
-	write The link to your page is: <a href="http://childscript.com/code/index.htm?u=$urlref" target="_blank">http://childscript/code/index.htm?u=$urlref</a>
-	write <br><br><br><br><div class="sharebuttons"><h3>Share Your Page With Friends</h3><a href="https://twitter.com/share?url=http://childscript.com/code/index.htm?u=$urlref&amp\;name=ChildScript.com&amp\;hashtags=childscript" target="_blank" class="sharebutton"><img src="img/twitter.png" alt="Twitter" /></a><a href="http://www.facebook.com/sharer.php?u=http://childscript.com/code/index.htm?u=$urlref" target="_blank" class="sharebutton"><img src="img/facebook.png" alt="Facebook" /></a><a href="http://reddit.com/submit?url=http://childscript.com/code/index.htm?u=$urlref&amp\;title=Childscript.com" target="_blank" class="sharebutton"><img src="img/reddit.png" alt="Reddit" /></a><a href="http://www.linkedin.com/shareArticle?mini=true&amp\;url=http://childscript.com/code/index.htm?u=$urlref" target="_blank" class="sharebutton"><img src="img/linkedin.png" alt="LinkedIn" /></a><a href="mailto:?Subject=ChildScript&amp\;Body=http://childscript.com/code/index.htm?u=$urlref&amp\;title=Childscript.com" target="_blank" class="sharebutton"><img src="img/email.png" alt="Email" /></a></div>
+	write The link to your page is: <a href="http://childscript.com/code/index.html?u=$urlref" target="_blank">http://childscript/code/index.html?u=$urlref</a>
+	write <br><br><br><br><div class="sharebuttons"><h3>Share Your Page With Friends</h3><a href="https://twitter.com/share?url=http://childscript.com/code/index.html?u=$urlref&amp\;name=ChildScript.com&amp\;hashtags=childscript" target="_blank" class="sharebutton"><img src="img/twitter.png" alt="Twitter" /></a><a href="http://www.facebook.com/sharer.php?u=http://childscript.com/code/index.html?u=$urlref" target="_blank" class="sharebutton"><img src="img/facebook.png" alt="Facebook" /></a><a href="http://reddit.com/submit?url=http://childscript.com/code/index.html?u=$urlref&amp\;title=Childscript.com" target="_blank" class="sharebutton"><img src="img/reddit.png" alt="Reddit" /></a><a href="http://www.linkedin.com/shareArticle?mini=true&amp\;url=http://childscript.com/code/index.html?u=$urlref" target="_blank" class="sharebutton"><img src="img/linkedin.png" alt="LinkedIn" /></a><a href="mailto:?Subject=ChildScript&amp\;Body=http://childscript.com/code/index.html?u=$urlref&amp\;title=Childscript.com" target="_blank" class="sharebutton"><img src="img/email.png" alt="Email" /></a></div>
 }
 function publishMobile {
 	start publishMain urlref
 	target #popupbox
 	display block
 	sethtml <div class="closebutton" onclick="hide('popupbox')">X</div><h2>Your page is ready to be viewed on a mobile phone!</h2>
-	write The link to your page is: <a href="http://childscript.com/code/mobile.htm?u=$urlref" target="_blank">http://childscript/code/mobile.htm?u=$urlref</a>
-	write <br><br><br><br><div class="sharebuttons"><h3>Share Your Page With Friends</h3><a href="https://twitter.com/share?url=http://childscript.com/code/index.htm?u=$urlref&amp\;name=ChildScript.com&amp\;hashtags=childscript" target="_blank" class="sharebutton"><img src="img/twitter.png" alt="Twitter" /></a><a href="http://www.facebook.com/sharer.php?u=http://childscript.com/code/index.htm?u=$urlref" target="_blank" class="sharebutton"><img src="img/facebook.png" alt="Facebook" /></a><a href="http://reddit.com/submit?url=http://childscript.com/code/index.htm?u=$urlref&amp\;title=Childscript.com" target="_blank" class="sharebutton"><img src="img/reddit.png" alt="Reddit" /></a><a href="http://www.linkedin.com/shareArticle?mini=true&amp\;url=http://childscript.com/code/index.htm?u=$urlref" target="_blank" class="sharebutton"><img src="img/linkedin.png" alt="LinkedIn" /></a><a href="mailto:?Subject=ChildScript&amp\;Body=http://childscript.com/code/index.htm?u=$urlref&amp\;title=Childscript.com" target="_blank" class="sharebutton"><img src="img/email.png" alt="Email" /></a></div>
+	write The link to your page is: <a href="http://childscript.com/code/mobile.html?u=$urlref" target="_blank">http://childscript/code/mobile.html?u=$urlref</a>
+	write <br><br><br><br><div class="sharebuttons"><h3>Share Your Page With Friends</h3><a href="https://twitter.com/share?url=http://childscript.com/code/index.html?u=$urlref&amp\;name=ChildScript.com&amp\;hashtags=childscript" target="_blank" class="sharebutton"><img src="img/twitter.png" alt="Twitter" /></a><a href="http://www.facebook.com/sharer.php?u=http://childscript.com/code/index.html?u=$urlref" target="_blank" class="sharebutton"><img src="img/facebook.png" alt="Facebook" /></a><a href="http://reddit.com/submit?url=http://childscript.com/code/index.html?u=$urlref&amp\;title=Childscript.com" target="_blank" class="sharebutton"><img src="img/reddit.png" alt="Reddit" /></a><a href="http://www.linkedin.com/shareArticle?mini=true&amp\;url=http://childscript.com/code/index.html?u=$urlref" target="_blank" class="sharebutton"><img src="img/linkedin.png" alt="LinkedIn" /></a><a href="mailto:?Subject=ChildScript&amp\;Body=http://childscript.com/code/index.html?u=$urlref&amp\;title=Childscript.com" target="_blank" class="sharebutton"><img src="img/email.png" alt="Email" /></a></div>
 }
 function publishDownload {
 	start publishMain urlref
@@ -434,9 +434,9 @@ document.onreadystatechange = function () {
 <div class="menu-content">
 <div class="logo">ChildScript.com</div>
   <ul id="menu">
-	<li><a href="index.htm">Home</a></li>
-	<li><a href="lessons.htm">Lessons</a></li>
-	<li><a href="documentation.htm">Documentation</a></li>
+	<li><a href="index.html">Home</a></li>
+	<li><a href="lessons.html">Lessons</a></li>
+	<li><a href="documentation.html">Documentation</a></li>
   </ul>
 </div>
 </section>
@@ -497,7 +497,7 @@ document.onreadystatechange = function () {
 		<button type="button" id="loadbutton" class="wbuttons" onclick="reloadWhiteBoard()">Reload</button><br />
 		<button type="button" id="helpbutton" class="wbuttons2" onclick="clearWhiteBoard()">Clear</button>
 		<button type="button" id="helpbutton" class="wbuttons2" onclick="show('helpbox')">Help</button>
-		<button type="button" id="helpbutton" class="wbuttons2" onclick="window.open('documentation.htm#functions','_blank');">Functions</button><br />
+		<button type="button" id="helpbutton" class="wbuttons2" onclick="window.open('documentation.html#functions','_blank');">Functions</button><br />
 		<button type="button" id="helpbutton" class="wbuttons2" onclick="csDebug = 1; runWhiteBoard();">Debugger</button>
 		<button type="button" id="helpbutton" class="wbuttons2" onclick="publishWeb()">Publish Online</button>
 	</div>
@@ -510,27 +510,27 @@ document.onreadystatechange = function () {
 		<h3>HELP</h3>
         <hr/>       
 		
-		<div class="docbox" id="basicsbox" onclick="window.open('documentation.htm#basics','_blank');">
+		<div class="docbox" id="basicsbox" onclick="window.open('documentation.html#basics','_blank');">
 			<img class="docboximg" src="img/boy.png" />
 			<h2>Basics</h2>
 			Get started with ChildScript and learn how to code simple programmes and web pages. Follow our lessons to learn how different functions affect your code.
 		</div>
-		<div class="docbox" id="usagebox" onclick="window.open('documentation.htm#syntax','_blank');">
+		<div class="docbox" id="usagebox" onclick="window.open('documentation.html#syntax','_blank');">
 			<img class="docboximg" src="img/cog.png" />
 			<h2>Usage &amp; Syntax</h2>
 			It is possible to use childscript exclusively or as a shorthand with javascript. The first word on each line acts as the function, if this is not recognised as a valid childscript function it will be executed as javascript.
 		</div>
-		<div class="docbox" id="functionsbox" onclick="window.open('documentation.htm#functions','_blank');">
+		<div class="docbox" id="functionsbox" onclick="window.open('documentation.html#functions','_blank');">
 			<img class="docboximg" src="img/list.png" />
 			<h2>Functions</h2>
 			The following is a list of functions with an explanation of what each does, an example of usage and how it compiles to javascript.
 		</div>
-		<div class="docbox" id="lessonsbox" onclick="window.open('lessons.htm','_blank');">
+		<div class="docbox" id="lessonsbox" onclick="window.open('lessons.html','_blank');">
 			<img class="docboximg" src="img/class.png" />
 			<h2>Lessons</h2>
 			Lessons are split into three classes, students, teachers and coders. Student lessons are provided for children taking their first steps into learning to code.
 		</div>
-		<div class="docbox" id="examplesbox" onclick="window.open('index.htm#portfolio','_blank');">
+		<div class="docbox" id="examplesbox" onclick="window.open('index.html#portfolio','_blank');">
 			<img class="docboximg" src="img/examples.png" />
 			<h2>Examples</h2>
 			Here are some examples from a portfolio of apps and web projects built with childscript. All are provided with source code so you can see how each works.
@@ -554,13 +554,13 @@ document.onreadystatechange = function () {
     <section class="footer">
         <div class="logo">ChildScript</div>
         <div class="menu-footer">
-          <a href="index.htm#home">Home</a>
-          <a href="index.htm#menu">About</a>
-          <a href="whiteboard.htm?noads=1">Whiteboard</a>
-          <a href="lessons.htm">Lessons</a>
-          <a href="index.htm#documentation">Documentation</a>
+          <a href="index.html#home">Home</a>
+          <a href="index.html#menu">About</a>
+          <a href="whiteboard.html?noads=1">Whiteboard</a>
+          <a href="lessons.html">Lessons</a>
+          <a href="index.html#documentation">Documentation</a>
 		  <a href="lessonplans/ChildScriptQuickStartGuide.pdf">Quick Start Guide</a>
-		  <a href="news.htm">News</a>
+		  <a href="news.html">News</a>
 		  <a href="contact.php">Contact</a>
 		  <br /><br />
 		  <i><a href="contact.php">We want your feedback, click here to report bugs or make suggestions</a></i>

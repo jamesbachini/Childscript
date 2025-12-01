@@ -20,11 +20,11 @@ colour white
 target #header
 place div menu
 width 100%
-link Home website.htm
-link About Us website.htm?page=aboutus
-link Blog website.htm?page=blog
-link Gallery website.htm?page=gallery
-link Contact website.htm?page=contact 
+link Home website.html
+link About Us website.html?page=aboutus
+link Blog website.html?page=blog
+link Gallery website.html?page=gallery
+link Contact website.html?page=contact 
 link ChildScript http://childscript.com 
 background rgba(0,0,0,0.3)
 lineheight 40px
@@ -95,7 +95,7 @@ if gets.page exists {
     target #content
     write <h1>Contact Us</h1>
 	write <p>Please enter your contact details</p>
-	write <form action="website.htm" method="get"><input type="hidden" name="page" value="thanks" /><table><tr><td>Name</td><td><input type="text" name="name" /></td></tr><tr><td>Email</td><td><input type="text" name="email" /></td></tr><tr><td>Message</td><td><textarea name="message" id="message"></textarea></td></tr><tr><td> </td><td><input type="submit" value="Send Message" /></td></tr></table></form>
+	write <form action="website.html" method="get"><input type="hidden" name="page" value="thanks" /><table><tr><td>Name</td><td><input type="text" name="name" /></td></tr><tr><td>Email</td><td><input type="text" name="email" /></td></tr><tr><td>Message</td><td><textarea name="message" id="message"></textarea></td></tr><tr><td> </td><td><input type="submit" value="Send Message" /></td></tr></table></form>
 	target #message
 	width 400px
 	height 200px
@@ -106,7 +106,7 @@ if gets.page exists {
    }
 } else {
   write <h1>Home Page</h1>
-  write <p>This website has been designed completely in childscript. <a href="view-source:website.htm" target="_blank">Click here to view the source code</a>. You will notice that the childscript code has been placed on a standard HTML template. So after designing the site on the whiteboard we have copied the code and pasted it into a standard .htm file which can be loaded via a web browser.</p><p>Once you have saved the file to a local computer to turn into a real working website you will need to register a domain from Godaddy, namecheap or 123-reg. All these companies will also be able to provdie hosting which is required to serve your files on a remote computer called a web host. A web host is a computer that is turned on and connected to the internet 24/7 so visitors can always reach the host. Costs for a domain name are approx £10/year and hosting is approx £50/year.</p><p>If you want to create your own website like this why not copy the source code and save it in a text editor (we recommend Notepad++ as the best text editor, although notepad which is found on all windows computers will work too.) to a file called index.htm You can then use the text editor to change the parts of the site you need to make it your own. Changing the text, page titles, images and background shouldn't be too hard. You can then test your site by opening the index.htm file in a browser like Internet Explorer, Firefox or Chrome. If it all looks good you can upload the files to a web host and point a domain name at the site.</p>
+  write <p>This website has been designed completely in childscript. <a href="view-source:website.html" target="_blank">Click here to view the source code</a>. You will notice that the childscript code has been placed on a standard HTML template. So after designing the site on the whiteboard we have copied the code and pasted it into a standard .html file which can be loaded via a web browser.</p><p>Once you have saved the file to a local computer to turn into a real working website you will need to register a domain from Godaddy, namecheap or 123-reg. All these companies will also be able to provdie hosting which is required to serve your files on a remote computer called a web host. A web host is a computer that is turned on and connected to the internet 24/7 so visitors can always reach the host. Costs for a domain name are approx £10/year and hosting is approx £50/year.</p><p>If you want to create your own website like this why not copy the source code and save it in a text editor (we recommend Notepad++ as the best text editor, although notepad which is found on all windows computers will work too.) to a file called index.html You can then use the text editor to change the parts of the site you need to make it your own. Changing the text, page titles, images and background shouldn't be too hard. You can then test your site by opening the index.html file in a browser like Internet Explorer, Firefox or Chrome. If it all looks good you can upload the files to a web host and point a domain name at the site.</p>
 }
 
 target reset
@@ -120,11 +120,11 @@ colour white
 width 100%
 textalign center
 padding top 20px
-link Home website.htm
-link About Us website.htm?page=aboutus
-link Blog website.htm?page=blog
-link Gallery website.htm?page=gallery
-link Contact website.htm?page=contact 
+link Home website.html
+link About Us website.html?page=aboutus
+link Blog website.html?page=blog
+link Gallery website.html?page=gallery
+link Contact website.html?page=contact 
 write <br><br>Copyright 2015
 target #footer:a
 padding 0px 20px

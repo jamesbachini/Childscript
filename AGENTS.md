@@ -1,9 +1,9 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-- Root HTML entry points live at `index.htm`, `lessons.htm`, and `whiteboard.htm`; shared styling is in `style.css`, and shared JavaScript utilities sit in `childscript.js`.
+- Root HTML entry points live at `index.html`, `lessons.html`, and `whiteboard.html`; shared styling is in `style.css`, and shared JavaScript utilities sit in `childscript.js`.
 - Server-side helpers reside in `contact.php` and under `code/` (`download.php`, `save.php`), while static assets are grouped under `img/`, `background/`, and `art/`.
-- Curriculum and examples are kept in `lessonplans/`, `examples/`, and `documentation.htm`;
+- Curriculum and examples are kept in `lessonplans/`, `examples/`, and `documentation.html`;
 
 ## Build, Test, and Development Commands
 - The site is static with lightweight PHP helpers; no build step is required.

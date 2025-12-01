@@ -7,7 +7,7 @@ if (isset($_GET['u'])) {
 	$dir = '/var/www/vhosts/childscript.com/httpdocs/code/';
 	$code = file_get_contents($dir.$clean.'.cs');
 	
-	$myFile = $clean.".htm";
+	$myFile = $clean.".html";
 	$fullFile = $dir.$myFile;
 	$html = '<!DOCTYPE html>
 <html>

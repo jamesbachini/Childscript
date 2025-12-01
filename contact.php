@@ -18,9 +18,9 @@
     <div class="menu-content">
     <div class="logo">ChildScript.com</div>
       <ul id="menu">
-        <li><a href="index.htm">Home</a></li>
-        <li><a href="documentation.htm">Docs</a></li>
-        <li><a href="whiteboard.htm">Whiteboard</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="documentation.html">Docs</a></li>
+        <li><a href="whiteboard.html">Whiteboard</a></li>
       </ul>
     </div>
   </section>
@@ -52,13 +52,13 @@
     <section class="footer">
         <div class="logo">ChildScript</div>
         <div class="menu-footer">
-          <a href="index.htm#home">Home</a>
-          <a href="index.htm#menu">About</a>
-          <a href="whiteboard.htm?noads=1">Whiteboard</a>
-          <a href="lessons.htm">Lessons</a>
-          <a href="index.htm#documentation">Documentation</a>
+          <a href="index.html#home">Home</a>
+          <a href="index.html#menu">About</a>
+          <a href="whiteboard.html?noads=1">Whiteboard</a>
+          <a href="lessons.html">Lessons</a>
+          <a href="index.html#documentation">Documentation</a>
 		  <a href="lessonplans/ChildScriptQuickStartGuide.pdf">Quick Start Guide</a>
-		  <a href="news.htm">News</a>
+		  <a href="news.html">News</a>
 		  <a href="contact.php">Contact</a>
 		  <br /><br />
 		  <i><a href="contact.php">We want your feedback, click here to report bugs or make suggestions</a></i>
