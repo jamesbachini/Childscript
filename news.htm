@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- Begin Inspectlet Embed Code -->
+<script type="text/javascript" id="inspectletjs">
+var language = window.navigator.userLanguage || window.navigator.language;
+if (language == 'en-GB') {
+window.__insp = window.__insp || [];
+__insp.push(['wid', 953091651]);
+(function() {
+function __ldinsp(){var insp = document.createElement('script'); insp.type = 'text/javascript'; insp.async = true; insp.id = "inspsync"; insp.src = ('https:' == document.location.protocol ? 'https' : 'http') + '://cdn.inspectlet.com/inspectlet.js'; var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(insp, x); };
+document.readyState != "complete" ? (window.attachEvent ? window.attachEvent('onload', __ldinsp) : window.addEventListener('load', __ldinsp, false)) : __ldinsp();
+
+})();
+}
+</script>
+<!-- End Inspectlet Embed Code -->
+<meta charset="UTF-8">
+<title>ChildScript Coding Documentation</title>
+<meta name="description" content="Official documentation for childscript programming language including syntax and usage, targeting methods, html and css integration and a list of all the coding functions.">
+<link href='https://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css'>
+<script src="childscript.js"></script>
+<script type="childscript">
+
+
+
+geturlparams get
+target #newsboard
+
+if get.page exists {
+	if get.page equals foodblogvideo {
+		title Video: Create a food blog in 13 mins &amp\; 49 seconds!
+		video youtube cXAdFt5ZUmk
+		target object
+		width 1280
+		height 720
+	} else if get.page equals storytimevideo
+		title Video: Story Time Project
+		link Code is available here whiteboard.htm?load=storytime
+		newline
+		video youtube tWUbMtaieU0
+		target object
+		width 1280
+		height 720
+	} else if get.page equals memevideo
+		title Video: Funny Meme
+		link Code is available here whiteboard.htm?load=meme
+		newline
+		video youtube ADjRR-Jd0gk
+		target object
+		width 1280
+		height 720
+	}
+} else {
+	target #newsboard
+	title News
+	hr
+
+	write <h3>20/07/21 - Volunteers & Coders</h3>
+	type Looking for volunteers. Is there anyone who uses and has a basic understanding of how Childscript works who could help create content for social media, lessons and examples? If this is something you would be interested in 
+	link contact us https://childscript.com/contact.php
+	newline
+	hr
+
+	write <h3>12/07/21 - Videos Missing</h3>
+	type We are aware that some of the videos from below are missing from Youtube. We intend to start a new Youtube channel and social media plan in the comming school year.
+	newline
+	hr
+	
+	write <h3>25/11/15 - Video: Create a Funny Meme</h3>
+	type Learn how to use childscript to fill the social networks with funny pictures of cats.
+	newline
+	link <img src="img/memevideo.jpg" /> news.htm?page=memevideo
+	newline
+	hr
+	
+	write <h3>24/11/15 - Simple Land A Rocket Game</h3>
+	type Can you help Elon Musk land the SpaceX rocket?
+	link See the code here http://childscript.com/whiteboard.htm?load=spacex
+	hr
+	
+	
+	write <h3>20/11/15 - New Story Time Project Video</h3>
+	type There's a new project available with video demonstration. Story time with Tinkerbell, write a story and publish it to the web. In this video we go through some of the toolbar buttons such as backgrounds, icons and divs. We then do some recording and playback code. See the 
+	link video here news.htm?page=storytimevideo
+	write  and you can load up the 
+	link  code here whiteboard.htm?load=storytime
+	hr
+	
+	write <h3>2/11/15 - Whiteboard Toolbar</h3>
+	type A central toolbar has been added to the whiteboard. While we don't want a point and click system some things like adding backgrounds and icons are just a lot easier when clicking a button and selecting from a pop up list. The toolbar has been kept minimal to encourage creative text based coding.
+	hr
+	
+	write <h3>1/11/15 - Save and load from text file</h3>
+	type You can now save your source code to a text file using the "file" menu in the whiteboard. This allows you to download the code from one computer and load it on to multiple computers in the classroom. 
+	hr
+	
+	write <h3>29/10/15 - iCompute CheatSheet</h3>
+	type Thanks to Liane from iCompute who has put together this cheatsheet: <a href="lessonplans/iCompute-ChildScript-Cheatsheet.pdf">iCompute Childscript CheatSheet</a>. 
+	hr
+	
+	write <h3>26/10/15 - Quick Start Guide</h3>
+	type A new quick start guide is available which goes through basic commands and teacher notes here: <a href="lessonplans/ChildScriptQuickStartGuide.pdf">ChildScript Quick Start Guide PDF</a>. 
+	hr
+
+	write <h3>11/9/15 - Video: Create a food blog in 13 mins &amp\; 49 seconds!</h3>
+	type The video goes through creating a basic web site and registering a domain name.
+	newline
+	link <img src="img/foodblogvideo.jpg" /> news.htm?page=foodblogvideo
+	newline
+	hr
+	
+	write <h3>4/9/15 - Documentation Done!</h3>
+	type All the functions in the whiteboard and on the documentation page have been updated. Also added some more details on <a href="documentation.htm#conditional">conditional operators</a> which can do some interesting things like detect if the user is on a mobile device or detect if two elements are touch etc. When using conditions or any code blocks I always like to use brackets so the code is more readable.
+	type <div class="command">if ipad {<br>&nbsp\;&nbsp\;alert hey ipad user<br>}
+	hr
+
+
+	write <h3>3/9/15 - Running on Node.js</h3>
+	type Tested childscript with Node.js today to see if it could run server side code. All went well, click on screen shot to expand. 
+	write <img src="img/nodejsexample.jpg" id="nodejsexample" style="margin: 20px\; width: 600px\; height: 273px\;" onclick="cS.run('onclick\; target #nodejsexample\; width 1100px\; height 500px\; end')" />
+	type <br>To run it you first have to install Node from their site <a href="http://nodejs.org" target="_blank">Nodejs.org</a>. Then you need to download a module called request which acts as a webclient to retrieve the childscript.js file. You can install this by simply running the following command in a console (MS-Dos on Windows platform) window.<br>
+	type Use our <a href="examples/nodetest.cs" target="_blank">nodetest.cs</a> as an example and place your childscript code between the //Start and //End lines<br>
+	type Childscript wasn't designed with server side coding in mind but this is something we might expand and perhaps create a node module if people want to use it. Either way it's nice to know that it works and the flexibility is there to run childscript anywhere there is javascript.
+	hr
+
+	write <h3>2/9/15 - Feedback Update</h3>
+	type Had a response from Tim Bajarin, President Creative Strategies-Hi tech analyst and futurist. Columnist for Time, PCMag @Bajarin who described the platform as very impressive. Good times :)<br>
+	type Also had a response from Geoffrey Haynes at the Department of Education, less positive: "As ministers do not believe it is the place of government to steer schools towards particular third party study materials or programmes, I am unable to direct you to an official to discuss a particular platform." 
+	hr
+
+	write <h3>31/8/15 - Keystage 2 Lessons</h3>
+	type Created seven lessons for Keystage 2 (KS2) ages .<br><br>Updated target function to parse target element to a csE variable within the childscript code block. This should iron out some of the bugs with running delayed script because of setTimeOuts or onlcicks etc. It will also be useful to access the element directly from the code. Updated version to 0.7 which includes a number of new functions.
+	hr
+
+	write <h3>31/8/15 - Example Website</h3>
+	type Built out a full website using only childscript as a proof of concept. See <a href="http://childscript.com/examples/website.htm">Childscript Example Website</a>
+	hr
+
+
+	write <h3>24/8/15 - Space Wars Game</h3>
+	type Finished the space wars game, a bit complex but quite fun. Play here: <a href="http://childscript.com/code/index.htm?u=zcLE4" target="_blank">SPACE WARS</a> - Whiteboard code: <a href="http://childscript.com/whiteboard.htm?load=spacewars" target="_blank">Space Wars Code</a>
+	hr
+
+	write <h3>16/8/15 - V0.6 Released</h3>
+	type What is new in version 0.6?
+	list improved target function to allow for :a link targeting. May look at integrating something like sizzle in future.
+	list Added on keypress functions and a character map to make it easy to capture keyboard input
+	hr
+
+	write <h3>10/8/15 - Update</h3>
+	type Started work on lessons. Have contacted Department of Education in UK for guidance on curriculum.
+	hr
+
+	write <h3>12/7/15 - V0.5 Released</h3>
+	type What is new in version 0.5?
+	list Animated scrolling using scroll function i.e. "scroll #myid" or "scroll top"
+	list Added support for comments
+	list Fixed bug in with semicolons being removed from javascript before execution
+	hr
+}
+</script>
+<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+<div class="container">
+  <!-- section menu -->
+  <section class="menu" id="aboutmenu">
+    <div class="menu-content">
+    <div class="logo">ChildScript.com</div>
+      <ul id="menu">
+        <li><a href="index.htm">Home</a></li>
+        <li><a href="lessons.htm">Lessons</a></li>
+        <li><a href="whiteboard.htm">Whiteboard</a></li>
+      </ul>
+    </div>
+  </section>
+
+		<section class="news" id="news">
+			<div id="newsboard"></div>
+	
+		</section>
+	
+
+	<!-- Footer -->
+    <section class="footer">
+        <div class="logo">ChildScript</div>
+        <div class="menu-footer">
+          <a href="index.htm#home">Home</a>
+          <a href="index.htm#menu">About</a>
+          <a href="whiteboard.htm?noads=1">Whiteboard</a>
+          <a href="lessons.htm">Lessons</a>
+          <a href="index.htm#documentation">Documentation</a>
+		  <a href="lessonplans/ChildScriptQuickStartGuide.pdf">Quick Start Guide</a>
+		  <a href="news.htm">News</a>
+		  <a href="contact.php">Contact</a>
+		  <br /><br />
+		  <i><a href="contact.php">We want your feedback, click here to report bugs or make suggestions</a></i>
+        </div>
+        <div class="copyright">© 2015-<span id="_this-year"></span> <script>document.getElementById('_this-year').innerHTML = new Date().getFullYear();</script>. All Rights Reserved</div>
+    </section>    
+	<div id="feedbackbutton"><a href="contact.php">Feedback</a></div>
+
+	
+	</div>
+	</section>
+
+</div>
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-48537439-8', 'auto');
+  ga('send', 'pageview');
+
+</script>
+</body>
+</html>

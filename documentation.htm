@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- Begin Inspectlet Embed Code -->
+<script type="text/javascript" id="inspectletjs">
+var language = window.navigator.userLanguage || window.navigator.language;
+if (language == 'en-GB') {
+window.__insp = window.__insp || [];
+__insp.push(['wid', 953091651]);
+(function() {
+function __ldinsp(){var insp = document.createElement('script'); insp.type = 'text/javascript'; insp.async = true; insp.id = "inspsync"; insp.src = ('https:' == document.location.protocol ? 'https' : 'http') + '://cdn.inspectlet.com/inspectlet.js'; var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(insp, x); };
+document.readyState != "complete" ? (window.attachEvent ? window.attachEvent('onload', __ldinsp) : window.addEventListener('load', __ldinsp, false)) : __ldinsp();
+
+})();
+}
+</script>
+<!-- End Inspectlet Embed Code -->
+<meta charset="UTF-8">
+<title>ChildScript Coding Documentation</title>
+<meta name="description" content="Official documentation for childscript programming language including syntax and usage, targeting methods, html and css integration and a list of all the coding functions.">
+<link href='https://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css'>
+<script src="childscript.js"></script>
+<script type="childscript">
+
+</script>
+<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+<div class="container">
+  <!-- section menu -->
+  <section class="menu" id="aboutmenu">
+    <div class="menu-content">
+    <div class="logo">ChildScript.com</div>
+      <ul id="menu">
+        <li><a href="index.htm">Home</a></li>
+        <li><a href="lessons.htm">Lessons</a></li>
+        <li><a href="whiteboard.htm">Whiteboard</a></li>
+      </ul>
+    </div>
+  </section>
+  
+  <!-- section docspage -->
+	<section class="docspage" id="docspage">
+	<div class="content">
+		<h1>DOCUMENTATION</h1>
+		<hr/>
+		
+		<section class="basics" id="basics">
+			<h2>Basics</h2>
+			<p>The easiest way to get started with ChildScript is to use our <a href="whiteboard.htm" target="_blank">interactive whiteboard</a>. This allows you to write code in the left hand box and when you click the "Reload" button the programme will be run in the right hand box. Go ahead and give it a try. Click the link above to the interactive whiteboard then write the following command in the left window:</p>
+			<div class="command">type hello world</div>
+			<p>Click reload and you will see the words hello world come up in the right window. So the left window is input and the right window is output. Now you can add to this by writing the next line:</p>
+			<div class="command">draw car</div>
+			<p>Reload the programme by clicking load again and you will see a picture of a car icon pop up. Try these other commands one by one to see what they do:</p>
+				<div class="command">title Hi<br>bold Hey<br>newline<br>italic Hola<br>colour red<br>background pink<br>place box JimsBox<br>target JimsBox<br>write This is my new box<br>background blue<br>flash</div>
+			<p>If you are learning to code for the first time we recommend you check out the <a href="lessons.htm">Lessons Section</a> which will take you through creating your first programmes. Alternatively you can skip right ahead to the <a href="#functions">Functions Section</a> if you want to learn some more commands and see what else is possible or view some <a href="index.htm#portfolio">Example Programmes</a>.</p>
+			
+			<h2>Icons &amp; Backgrounds</h2>
+			<p>There are lots of backgrounds and icons built in to childscript for you to use in your programmes. They can be added using the background and draw commands like this:</p>
+			<div class="command">background sea<br>draw shell</div>
+			<p>Choose your <a href="http://childscript.com/img/backgrounds.jpg" target="_blank">backgrounds from this list here</a> and your <a href="http://childscript.com/img/icons.jpg" target="_blank">icons from this list</a>.</p>
+			<p>To move your shell around you must first target it using the command "target shell" we will talk about this further in the next chapter</p>
+		</div>
+		
+		
+		<section class="targeting" id="targeting">
+			<h2>Targeting</h2>
+			<p>For javascript users one of the biggest timesavers with childscript is it's targeting ability. Instead of typing document.getElementById('box'); you can just write:</p>
+			<div class="command">target #box</div>
+			<p>You also have other options including:<br><br>
+			&nbsp;&nbsp;&nbsp;target document - targets the document object<br>
+			&nbsp;&nbsp;&nbsp;target body - targets document.body or the main page<br>
+			&nbsp;&nbsp;&nbsp;target parent - targets the parent of the element currently targeted<br>
+			&nbsp;&nbsp;&nbsp;target image - targets the image most recently placed on the page<br>
+			&nbsp;&nbsp;&nbsp;target object - targets the last object placed on the page<br>
+			&nbsp;&nbsp;&nbsp;target last - targets the previous target used<br>
+			&nbsp;&nbsp;&nbsp;target penultimate - targets the element before last<br>
+			&nbsp;&nbsp;&nbsp;target reset - resets to the default target, normally document.body<br><br>
+			</p>
+		<section>
+		
+		
+		<section class="htmlcss" id="htmlcss">
+			<h2>HTML &amp; CSS</h2>
+			<p>ChildScript is primarily designed to simplify web development and HTML and CSS is built right in. If you are not familiar with either of these markup languages learning childscript will make them more familiar as you build increasingly complex programmes. Some examples of how you can manipulate HTML and CSS elements on a web page have been shown below.</p>
+			<div class="command">
+			target #box; float right<br>
+			bold this is bold text<br>
+			link facebook http://facebook.com<br>
+			place div myid; background red; border black; color: black;<br>
+			addclass myclass;<br>
+			height 100%; width 200; width: 200px;<br>
+			target #myimage; set src mypic.jpg;<br>	
+			</div>
+		<section>
+		
+		<section class="conditional" id="conditional">
+			<h2>if, elseif, while statements</h2>
+			<p>There are a number of conditional statements built in to childscript for use with the if, while and elseif commands. Here's a list of examples:</p>
+			<div class="command">
+				 if x equals y<br>
+				 if x does not equal y<br>
+				 if x contains y<br>
+				 if x does not contain y<br>
+				 if x is greater than y<br>
+				 &nbsp;&nbsp;&nbsp;&nbsp;(can also use if x is more than y or if x > y) <br>
+				 if x is less than y<br>
+				 &nbsp;&nbsp;&nbsp;&nbsp;(can also use if x < y) <br>
+				 if x exists<br>
+				 if msie<br>
+				 if firefox<br>
+				 if chrome<br>
+				 if safari<br>
+				 if ipad<br>
+				 if iphone<br>
+				 if android<br>
+				 if mobile<br>
+				 if key spacebar<br>
+				 if idx is touching idy <br>
+				 &nbsp;&nbsp;&nbsp;&nbsp;(can also use if x touching y) <br>
+			</div>
+			<p>Below is a full code example:</p>
+			<div class="command">
+				set x 1<br>
+				set y 2<br>
+				<br>
+				if x exists<br>
+				&nbsp;&nbsp;type well now we know x exists<br>
+				end<br>
+				<br>
+				if x is less than y<br>
+				&nbsp;&nbsp;alert this works!<br>
+				elseif x is greater than y<br>
+				&nbsp;&nbsp;alert this wont run obviously<br>
+				end<br>
+				<br>
+				while x is less than 10 {<br>
+				&nbsp;&nbsp;type note how we can use optional brackets to tidy up the code<br>
+				&nbsp;&nbsp;type you can do that for if, elseif and else too. <br>
+				&nbsp;&nbsp;add x 3<br>
+				}<br>
+				<br>
+				onkeydown {<br>
+				&nbsp;&nbsp;if key a {<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;alert you just pressed the a key<br>
+				&nbsp;&nbsp;}<br>
+				}<br>
+				<br>
+				if mobile {<br>
+				&nbsp;&nbsp;alert You must be reading this on a mobile device<br>
+				} else {<br>
+				&nbsp;&nbsp;alert You are not reading this on your mobi<br>
+				}<br>
+				<br>
+				place div mydiv<br>
+				target reset<br>
+				place div mydiv2<br>
+				if mydiv is touching mydiv2 {<br>
+				&nbsp;&nbsp;type this is useful for building games<br>
+				}<br>
+			</div>
+			
+		</section>
+		
+		<section class="syntax" id="syntax">
+			<h2>Syntax &amp; Usage (Advanced)</h2>
+			<p><strong>We recommend everyone starts with the <a href="whiteboard.htm" target="_blank">interactive whiteboard</a></strong> but advanced coders may wish to place childscript inside existing applications. To run childscript inside a web application you have to include a js file in the same way you would jquery. At some place inside the <head></head> tags of your HTML document you can place the following code:</p>
+			<div class="command">
+			&lt;script src="http://childscript.com/childscript.js"&gt;&lt;/script&gt;<br>
+			&lt;script type="childscript"&gt;<br>
+			&nbsp;&nbsp;&nbsp;type hello world<br>
+			&lt;/script&gt;
+			</div>
+			<p>
+			Notice how the script tag is labelled as type="childscript", this is essential. As standard, the code will automatically be run after the document has finished loading. You can also include external childscript files in the same way you would for javascript.
+			</p>
+			<div class="command">
+			&lt;script src="http://childscript.com/childscript.js"&gt;&lt;/script&gt;<br>
+			&lt;script type="childscript" src="examples/herogame.cs"&gt;&lt;/script&gt;<br>
+			</div>
+			<p>A more advanced way of running child script is to execute it from a string anywhere in javascript. You can do this at any time by running:</p>
+			<div class="command">
+			cS.run(codeToBeRun);
+			</div>
+			<p>An easy way to get the code into a string is to use the multiline function within childscript and then execute from that. See example below.</p>
+			<div class="command">
+			var cscode = cS.multiLine(function() {/*!<br>
+			&nbsp;&nbsp;type hello world<br>
+			&nbsp;&nbsp;type you can write multiple strings without escaping lines<br>
+			*/});<br>
+			cS.run(cscode);
+		</section>
+		
+		<section class="functions" id="functions">
+			<h2>Functions</h2>
+			<table>
+			<tr><th>Core Functions</th><th>Usage</th><th>Explanation</th><th>Compiled Code</th><tr>
+			<tr><td>type</td><td>type hello world</td><td>Writes text or html to the page or target, a line break is added at the end of each line</td><td class="smallcode">target.innerHTML += 'hello world&lt;br&gt;';</td><tr>
+			<tr><td>write</td><td>write hello world</td><td>As above but does not add an automatic line break</td><td class="smallcode">target.innerHTML += 'hello world';</td><tr>
+			<tr><td>if</td><td>if $myvariable equals 7<br>if $mystring contains searchterm</td><td>Do something if a condition is met either "equals", "does not equal", "contains", "does not contain", "is greater than", "ipad", "chrome", "is touching" and all the <a href="#conditional">conditional operators listed here</a></td><td class="smallcode">if (myvariable.toString() == '7') {<br>if (mystring.indexOf('searchterm') &gt; -1) {</td><tr>
+			<tr><td>else</td><td>if $mystring equals sarah; else; end;</td><td>Used with if statement to provide an alternative block of code</td><td class="smallcode">if (mystring == 'sarah') { } else { }</td><tr>
+			<tr><td>elseif</td><td>elseif $myvariable equals 9</td><td>Follows an if statement to provide a block of code for an alternative outcome. Can use all the <a href="#conditional">conditional operators listed here</a></td><td class="smallcode">} else if (myvariable.toString() == '7') {</td><tr>
+			<tr><td>while</td><td>while $myvariable is less than 9</td><td>Repeats a block of code while a condition is still being met. Can use all the <a href="#conditional">conditional operators listed here</a></td><td class="smallcode">while (myvariable > 7) {</td><tr>
+			<tr><td>end</td><td>end</td><td>Closes any statement such as an if statement or function etc. What you are ending is optional i.e. you can use end or end if</td><td class="smallcode">}</td><tr>
+			<tr><td>function</td><td>function myFunc $myvariable</td><td>Declare a function which is a block of code to be run later using the start command. You can pass variables to and from the function. If you include any brackets for parsing variables it will be executed as javascript.</td><td class="smallcode">myFunc = function(myvariable) {</td><tr>
+			<tr><td>return</td><td>return $myvariable</td><td>Returns a variable from the function</td><td class="smallcode">return myvariable;</td><tr>
+			<tr><td>start</td><td>start myFunc $myvariablereturn $myvariablesend</td><td>Runs a function. Variables are optional and are used when provided. The first variable is used to store the returned output of the function. The second variable is sent to the function for processing. To send a variable you must also specify a received variable even if it is a foobar throwaway as the send variable is always the second parameter.</td><td class="smallcode">myvariablereturn = myFunc(myvariablesend);</td><tr>
+			<tr><td>do</td><td>do 3 times</td><td>Runs a nested loop and runs a block of code multiple times. The "times" at the end is not required it is possible to just write do 3. Remember to add an end or } after the block of code you want to repeat</td><td class="smallcode">for ( var n = 0; n < 3; n++ ) {</td><tr>
+			<tr><td>visit</td><td>visit http://www.facebook.com</td><td>Loads a url in the browser window</td><td class="smallcode">document.location.href = 'http://www.facebook.com';</td><tr>
+			<tr><td>clear</td><td>clear</td><td>Clears all the inner HTML from the targeted element</td><td class="smallcode">target.innerHTML = '';</td><tr>
+			<tr><td>remove</td><td>remove</td><td>Removes the element completely. Can also supply an element id to be removed and instead of the current target. i.e. remove #car</td><td class="smallcode">csElement = document.getELementById(target); csElement.parentElement.removeChild(csElement);</td><tr>
+			<tr><td>target</td><td>target #myid</td><td>Works like document.getElementById with a few extras see <a href="#targeting">The Targeting Section</a> for more info.</td><td class="smallcode">document.getElementById('myid');</td><tr>
+			<tr><td>alert</td><td>alert hello world</td><td>Launches an alert box with a message</td><td class="smallcode">alert('hello world');</td><tr>
+			<tr><td>ask</td><td>ask $myvariable What is your name?</td><td>Launches an alert box with a text field prompt and sets the reply to a variable</td><td class="smallcode">myvariable = prompt('What is your name?');</td><tr>
+			<tr><td>confirm</td><td>confirm Are you sure?</td><td>Starts a code block which is only run if the user clicks OK to the confirm message. Requires an end or } after the codeblock</td><td class="smallcode">if (confirm('Are you sure?')) {</td><tr>
+			<tr><td>onclick</td><td>onclick</td><td>Sets up a function to be run when the target is clicked</td><td class="smallcode">target.onclick = function() {</td><tr>
+			<tr><td>onhover</td><td>onhover</td><td>Sets up a function to be run when a user hovers the mouse over the target</td><td class="smallcode">target.onhover = function() {</td><tr>
+			<tr><td>onfocus</td><td>onfocus</td><td>Sets up a function to be run when it comes in to focus i.e. when a text field is clicked on.</td><td class="smallcode">target.onfocus = function() {</td><tr>
+			<tr><td>onkeydown</td><td>onkeydown {</td><td>Runs a block of code when a keyboard key is pressed down. You can use "if key w {" to lookup the key. Dont forget to close off the block of code with either a end or a }</td><td class="smallcode">document.onkeydown = function(csKeyEvent) { var key = csKeyEvent.keyCode || csKeyEvent.which;</td><tr>
+			<tr><td>onkeyup</td><td>onkeyup {</td><td>Runs a block of code when a keyboard key is released</td><td class="smallcode">document.onkeyup = function(csKeyEvent) { var key = csKeyEvent.keyCode || csKeyEvent.which;</td><tr>
+			<tr><td>onkeypress</td><td>onkeypress {</td><td>Runs a block of code on key press.</td><td class="smallcode">document.onkeypress = function(csKeyEvent) { var key = csKeyEvent.keyCode || csKeyEvent.which;</td><tr>
+			<tr><td>onscroll</td><td>onscroll {</td><td>Runs a block of code when window is scrolled up or down.</td><td class="smallcode">window.onscroll = function() {</td><tr>
+			<tr><td>set</td><td>set $myvariable hello world</td><td>Sets a variable to a value, dollar sign is optional</td><td class="smallcode">myvariable = 'hello world';</td><tr>
+			<tr><td>setattribute</td><td>setattribute myobject hello world</td><td>Sets an attribute of the current targeted object.</td><td class="smallcode">target.setAttribute('myobject','hello world');</td><tr>
+			<tr><td>debug</td><td>debug</td><td>Turns debug mode on which currently will bring up an alert box with the compiled javascript code.</td><td class="smallcode">window.csDebug = 1; alert(csCode);</td><tr>
+
+			<tr><th>HTML Functions</th><th>Usage</th><th>Explanation</th><th>Compiled Code</th><tr>
+			<tr><td>title</td><td>title My Heading</td><td>Writes the h1 tag for a web page which will be displayed big and bold normally</td><td class="smallcode">target.innerHTML += '&lt;h1&gt;My Heading&lt;/h1&gt;';</td><tr>
+			<tr><td>newline</td><td>newline</td><td>Adds a line break in the html</td><td class="smallcode">target.innerHTML += '&lt;br /&gt;';</td><tr>
+			<tr><td>horizontalrule</td><td>hr</td><td>Adds a horizontal line to a html page. Just use hr for shorthand.</td><td class="smallcode">target.innerHTML += '&lt;hr&gt;';</td><tr>
+			<tr><td>italic</td><td>italic hey</td><td>Adds text inside italic tags</td><td class="smallcode">target.innerHTML += '&lt;i&gt;hey&lt;/i&gt;';</td><tr>
+			<tr><td>bold</td><td>bold hey</td><td>Adds text inside bold tags</td><td class="smallcode">target.innerHTML += '&lt;b&gt;hey&lt;/b&gt;';</td><tr>
+			<tr><td>link</td><td>link Click Here http://facebook.com</td><td></td><td class="smallcode">target.innerHTML += '&lt;a href="http://facebook.com" id="object1"&gt;Click Here&lt;/a&gt;';</td><tr>
+			<tr><td>place</td><td>place div myid</td><td>Adds a new child element to the target such as a div or span</td><td class="smallcode">var newdiv = document.createElement('div');<br>newdiv.setAttribute('id','myid');<br>target.appendChild(newdiv);<br>document.getElementById('myid');</td><tr>
+			<tr><td>list</td><td>list My Shopping List</td><td>Adds an unordered list to the target element</td><td class="smallcode">target.innerHTML += '<ul><li>My Shopping List</li></ul>';</td><tr>
+			<tr><td>listitem</td><td>listitem beer</td><td>Adds an unordered list item to the target element</td><td class="smallcode">target.innerHTML += '<li>beer</li>';</td><tr>
+			<tr><td>button</td><td>button Click This</td><td>Creates a button on the page and sets up a function to be executed when the button is clicked</td><td class="smallcode"> target.innerHTML += '<button type="button" id="object1" onclick="functions.f1();">Click This</button>';<br>functions.f1 = function() {</td><tr>
+			<tr><td>getvalue</td><td>getvalue $myvariable</td><td>Get a value from a formfield or other HTML element.</td><td class="smallcode">myvariable = target.value;</td><tr>
+			<tr><td>setvalue</td><td>setvalue $myvariable</td><td>Set the targets value from a stored variable</td><td class="smallcode">target.value = $myvariable;</td><tr>
+			<tr><td>gethtml</td><td>gethtml $myvariable</td><td>Stores the innerHTML of a target in a variable.</td><td class="smallcode">myvariable = target.innerHTML;</td><tr>
+			<tr><td>sethtml</td><td>sethtml $myvariable</td><td></td><td class="smallcode">target.innerHTML = $myvariable;</td><tr>
+			<tr><td>formfield</td><td>formfield text $myvariable</td><td>Places a form field on the page so the user can fill in form inputs.</td><td class="smallcode">.innerHTML += '&lt;input type="text" name="myvariable" id="myvariable"&gt;';</td><tr>
+			<tr><td>image</td><td>image http://example.com/mypic.jpg</td><td>Places an image on the page.</td><td class="smallcode">target.innerHTML += '&lt;img id=\"object" + objectCount + "\" src=\"" + csString + "\" /&gt;';</td><tr>
+			<tr><td>video</td><td>video youtube cXAdFt5ZUmk</td><td>Embed a video from the web, currently supports youtube and vimeo. The code at the end is the video reference you can get this in the URL for the video link.</td><td class="smallcode">target.innerHTML += '&lt;iframe id=\"object" + objectCount + "\" width=\"420\" height=\"315\" src=\"https://player.vimeo.com/video/" + csVal + "\" frameborder=\"0\"&gt;&lt;/iframe&gt;';\n";</td><tr>
+
+			<tr><th>CSS Functions</th><th>Usage</th><th>Explanation</th><th>Compiled Code</th><tr>
+			<tr><td>css</td><td>css background green\; color: red\;</td><td>Adds CSS styles to the targeted element. Not you must place a backslash before each semicolon to escape it from starting a new command.</td><td class="smallcode">target.style.cssText = 'background green; color: red;';</td><tr>
+			<tr><td>background</td><td>background red<br>background golf<br>background http://mysite.com/mypic.jpg</td><td>Changes the background CSS style. You can use it to just set the color i.e. background #FCC. You can also choose a url either from the web or one of our childscript backgrounds. You can see what icons are available here: <a href="img/backgrounds.jpg" target="_blank">Backgrounds List</a> You can also set up to eight background properties "color image repeat attachment position size origin clip|initial|inherit" i.e. background = #f3f3f3 url('img_tree.png') no-repeat</td><td class="smallcode">target.style.background = 'red';<br>target.style.background = 'url(\'http://childscript.com/background/golf.jpg\') no-repeat center center fixed';<br>target.style.background = 'url(\'http://mysite.com/mypic.jpg\') no-repeat center center fixed'; target.style.backgroundSize = 'cover';</td><tr>
+			<tr><td>backgroundsize</td><td>backgroundsize cover</td><td>Changes the size of the background. backgroundsize cover sets the background to take up full screen.</td><td class="smallcode">target.style.backgroundSize = 'cover';</td><tr>
+			<tr><td>color</td><td>color black</td><td>Sets targets text color, can use the English spelling colour if preferred.</td><td class="smallcode">target.style.color = 'black';</td><tr>
+			<tr><td>opacity</td><td>opacity 0.5</td><td>Sets the opacity or transparency of an object from 0 (invisible) to 1 (no transparency)</td><td class="smallcode">target.style.opacity = '0.5';</td><tr>
+			<tr><td>border</td><td>border 2</td><td>Places a border around the target. You can either use shorthand i.e. "border 2" to place a 2px black solid border or you can provide the full css i.e. "border solid 2px #000000"</td><td class="smallcode">target.style.border = 'solid 2px #000';</td><tr>
+			<tr><td>borderradius</td><td>border 10</td><td>Rounds corners on a div</td><td class="smallcode">target.style.borderRadius = '10px';</td><tr>
+			<tr><td>font</td><td>font Arial</td><td>Sets the font for a target element with a back up to sans-serif.</td><td class="smallcode">target.style.fontFamily = 'Arial, sans-serif';</td><tr>
+			<tr><td>fontsize</td><td>fontsize 10px</td><td>Sets the size of the font, you can use standard CSS ie. font 10px or font 1.3em</td><td class="smallcode">target.style.fontSize = '10px';</td><tr>
+			<tr><td>fontweight</td><td>fontweight bold</td><td>Sets the font weight i.e. bold, normal, 900</td><td class="smallcode">target.style.fontWeight = 'bold';</td><tr>
+			<tr><td>underline</td><td>underline</td><td>Underlines the text in the target element</td><td class="smallcode">target.style.textDecoration = 'underline';</td><tr>
+			<tr><td>nounderline</td><td>nounderline</td><td>Removes the underline from text within the target element</td><td class="smallcode">target.style.textDecoration = 'none';</td><tr>
+			<tr><td>zindex</td><td>zindex 99</td><td>Sets the CSS z-index property for an element. This is used to stack elements on top of each other so an element with a zindex of 2 will appear above an element with a zindex of 1.</td><td class="smallcode">target.style.zIndex = '99';</td><tr>
+			<tr><td>lineheight</td><td>lineheight 14</td><td>Sets the lineheight for an element which is useful for vertically aligning text</td><td class="smallcode">target.style.lineHeight = '14px';</td><tr>
+			<tr><td>float</td><td>float right</td><td>Floats an element left or right. You can also use float center which sets margins left & right to auto and text-align to center which will center a fixed width element and the text within it.</td><td class="smallcode">target.style.float = 'right';</td><tr>
+			<tr><td>addclass</td><td>addclass myclass</td><td>Adds a class to an element so you can have all the CSS inside a .css file and then just switch classes in and out as needed.</td><td class="smallcode">target.className = target.className + ' myclass';</td><tr>
+			<tr><td>removeclass</td><td>removeclass myclass</td><td>Removes a class from an element</td><td class="smallcode">target.className = target.className.replace('myclass','');</td><tr>
+			<tr><td>display</td><td>display none</td><td>Adjusts the CSS display property from an element common options include "block, inline, inline-block, none, table, inherit, flex". Switching between display block and display none will make an item appear and disappear.</td><td class="smallcode">target.style.display = 'none';</td><tr>
+			<tr><td>toggle</td><td>toggle</td><td>Adjusts the CSS display property from none to '' depending on what it's currently set to. Useful for buttons and UI features</td><td class="smallcode">target.style.display = target.style.display === 'none' ? '' : 'none';</td><tr>
+			<tr><td>position</td><td>position fixed</td><td>Adjusts the position of a CSS element. Options include "static|absolute|fixed|relative|initial|inherit"</td><td class="smallcode">target.style.position = 'fixed';</td><tr>
+			<tr><td>height</td><td>height 20</td><td>Sets the height of an element, can use 20, 20px, 20%</td><td class="smallcode">target.style.height = '20px';</td><tr>
+			<tr><td>width</td><td>width 20</td><td>Sets the width of an element, can use 20, 20px, 20%</td><td class="smallcode">target.style.width = '20px';</td><tr>
+			<tr><td>maxheight</td><td>maxheight 20</td><td>Sets the max-height of an element, can use 20, 20px, 20%</td><td class="smallcode">target.style.maxHeight = '20px';</td><tr>
+			<tr><td>maxwidth</td><td>maxwidth 20</td><td>Sets the max-width of an element, can use 20, 20px, 20%</td><td class="smallcode">target.style.maxWidth = '20px';</td><tr>
+			<tr><td>minheight</td><td>minheight 20</td><td>Sets the min-height of an element, can use 20, 20px, 20%</td><td class="smallcode">target.style.minHeight = '20px';</td><tr>
+			<tr><td>minwidth</td><td>minwidth 20</td><td>Sets the min-width of an element, can use 20, 20px, 20%</td><td class="smallcode">target.style.minWidth = '20px';</td><tr>
+			<tr><td>rotate</td><td>rotate -90</td><td>Rotates an element so -90 is counter clockwise 90 degrees.</td><td class="smallcode">target.style.transform = 'rotate(-90deg)';</td><tr>
+			<tr><td>textalign</td><td>textalign right</td><td>Sets the text within a target div to align left, right or centre (or center for our US friends).</td><td class="smallcode">target.style.textAlign = 'right';</td><tr>
+			<tr><td>margin</td><td>margin right 50</td><td>Sets the outside margin of a targeted element. Can either set one at a time with margin (top|right|bottom|left) 50% or you can set all four together i.e. margin 10px.</td><td class="smallcode">target.style.marginRight = '50px';</td><tr>
+			<tr><td>padding</td><td>padding 50</td><td>Works like margin but for the inside padding of an element. Again you can set one at a time with padding right 40 or you can set them all together with padding 5</td><td class="smallcode">target.style.padding = '50px';</td><tr>
+			<tr><td>left</td><td>left 10</td><td>Sets the CSS left attribute which is useful when positioning an element. Can be a percentage or px (pixels) or defaults to px if just a numeric value is provided.</td><td class="smallcode">target.style.left = '10px';</td><tr>
+			<tr><td>right</td><td>right 10%</td><td>Sets the CSS right attribute, as above.</td><td class="smallcode">target.style.right = '10%';</td><tr>
+			<tr><td>top</td><td>top 0</td><td>Sets the CSS top attribute,as above</td><td class="smallcode">target.style.top = '0px';</td><tr>
+			<tr><td>bottom</td><td>bottom 10px</td><td>Sets the CSS bottom attribute, as above.</td><td class="smallcode">target.style.bottom = '10px';</td><tr>
+			<tr><td>focus</td><td>focus</td><td>Focuses on the target element. This can be used to place the cursor on a text field for example.</td><td class="smallcode">target.focus();</td><tr>
+			<tr><td>unfocus</td><td>unfocus</td><td>Unfocuses on the target element. This can be used to remove the cursor from a text field for example. Can also use blur for the same command.</td><td class="smallcode">target.blur();</td><tr>
+
+			
+			<tr><th>Record Functions</th><th>Usage</th><th>Explanation</th><th>Compiled Code</th><tr>
+			<tr><td>record</td><td>record<br>type hello<br>play 3</td><td>Starts a code block which will run after a set amount of time.</td><td class="smallcode">setTimeout(function() { target.innerHTML += 'hello'; }, 3000);</td><tr>
+			<tr><td>repeat</td><td>repeat<br>type hello<br>play</td><td>Works like record but does something EVERY x seconds instead of just once.</td><td class="smallcode">setInterval(function() { target.innerHTML += 'hello'; }, 1000);</td><tr>
+			<tr><td>play</td><td>play 20</td><td>Closes the record or repeat loop and sets the code to run in the number of seconds provided. Default is 1 second if you just leave the code as play.</td><td class="smallcode">}, 20 * 1000);</td><tr>
+
+			<tr><th>Draw Functions</th><th>Usage</th><th>Explanation</th><th>Compiled Code</th><tr>
+			<tr><td>draw</td><td>draw car</td><td>Draws an icon on the page. You can see what icons are available here: <a href="img/icons.jpg" target="_blank">Icons List</a> </td><td class="smallcode">target.innerHTML += '&lt;img id="object1" src="icons/car.png" /&gt;';</td><tr>
+			<tr><td>move</td><td>move car right</td><td>Moves the icon left or right</td><td class="smallcode">document.getElementById('object1').style.float = 'right';</td><tr>
+			<tr><td>remove</td><td>remove car</td><td>Removes an element from the document by selecting the parent and then deleting the child, this is less painful than it sounds. Can also just use remove on its own to remove the targeted element.</td><td class="smallcode">csElement = document.getElementById('car'); csElement.parentElement.removeChild(csElement);</td><tr>
+			
+			<tr><th>String Functions</th><th>Usage</th><th>Explanation</th><th>Compiled Code</th><tr>
+			<tr><td>setstring</td><td>setstring $myvariable 'foo'+myothervar+'.cs'</td><td>Input a string into a variable, useful when working with complicated strings including variables. Must include escape characters and no $ for variables as it is passed directly to the variable without being parsed.</td><td class="smallcode">myvariable = 'foo'+myothervar+'.cs';</td><tr>
+			<tr><td>replace</td><td>replace $myvariable badword goodword</td><td>Replaces multiple occurrences of a substring in a string</td><td class="smallcode">myvariable = $myvariable.split('badword').join('goodword')</td><tr>
+			<tr><td>trim</td><td>trim $string</td><td>Removes whitespace from the front and back of a string so ' hello world ' becomes 'hello world'.</td><td class="smallcode">string = string.trim();</td><tr>
+			<tr><td>split</td><td>split myarray mystring mydelminator</td><td>Splits a string into an array. So if melons was split on the deliminator of l you would end up with an array looking like ['me','ons'] stored in myarray</td><td class="smallcode">myarray = mystring.split(mydeliminator);</td><tr>
+			<tr><td>join</td><td>join mystring myarray mydeliminator</td><td>Using the above example we can join the array back up with X as the deliminator so mystring will be 'meXons'</td><td class="smallcode">mystring = myarray.join(mydeliminator);</td><tr>
+			
+			
+			<tr><th>Array Functions</th><th>Usage</th><th>Explanation</th><th>Compiled Code</th><tr>
+			<tr><td>shuffle</td><td>shuffle myarray</td><td>Shuffles all elements inside an array using the fisher yates shuffle method</td><td class="smallcode">myarray = cS.arrayShuffle(myarray);</td><tr>
+			<tr><td>randomvalue</td><td>randomvalue myarray $myvariable</td><td>Selects a random value from the array</td><td class="smallcode">myvariable = myarray[Math.floor(Math.random()*myarray.length)];</td><tr>
+			<tr><td>push</td><td>push myarray $myvariable</td><td>Adds a string or variable to an array.</td><td class="smallcode">myarray.push(myvariable);</td><tr>
+			<tr><td>pop</td><td>pop myarray $myvariable</td><td>Operates a last in first out removal of string from array moving it to $myvariable.</td><td class="smallcode">myvariable = myarray.pop();</td><tr>
+			<tr><td>foreach</td><td>foreach myarray as $myvariable</td><td>Starts a block of code which will execute for each variable in an array. The "as" is optional.</td><td class="smallcode">for (var csCount in myarray) {<br>myvariable = myarray[csCount];</td><tr>
+			<tr><td>newarray</td><td>newarray myarray</td><td>Creates a new array.</td><td class="smallcode">var myarray = [];</td><tr>
+			<tr><td>arraylength</td><td>arraylength myarray $myvar</td><td>Returns the number of values in an array</td><td class="smallcode">myvar = myarray.length;</td><tr>
+
+			<tr><th>Object Functions</th><th>Usage</th><th>Explanation</th><th>Compiled Code</th><tr>
+			<tr><td>newobject</td><td>newobject myobject</td><td>Creates a new object.</td><td class="smallcode">var myobject = {};</td><tr>
+			<tr><td>objectlength</td><td>objectlength myobject $myvar</td><td></td><td class="smallcode">myvar = Object.keys(myobject).length;</td><tr>
+
+			<tr><th>JSON Functions</th><th>Usage</th><th>Explanation</th><th>Compiled Code</th><tr>
+			<tr><td>jsonencode</td><td>jsonencode $myvariable myobject</td><td>Uses stringify to turn an object into JSON and store it in a string.</td><td class="smallcode">myvariable = JSON.stringify('...');</td><tr>
+			<tr><td>jsondecode</td><td>jsondecode myobject $myjsonstring</td><td>Parses the JSON string into an object</td><td class="smallcode">myobject = JSON.parse(myjsonstring);</td><tr>
+			
+				
+			<tr><th>Ajax Functions</th><th>Usage</th><th>Explanation</th><th>Compiled Code</th><tr>
+			<tr><td>ajaxget</td><td>ajaxget $myvariable exmapleurl/myfile.cs</td><td>Used to make an ajax request after page load to retrieve a url. Can be used to load in more code or JSON files.</td><td class="smallcode">myvariable = cS.ajaxGet('exampleurl/myfile.cs');</td><tr>
+			<tr><td>ajaxpost</td><td>ajaxpost $myvariable exmapleurl/myform.njs user=admin</td><td>Makes an ajax post to another page after page load. This can be used to send data to serverside apps.</td><td class="smallcode">myvariable = cS.ajaxPost('exampleurl/myform.njs','user=admin');</td><tr>
+
+			
+			<tr><th>LocalStorage</th><th>Usage</th><th>Explanation</th><th>Compiled Code</th><tr>
+			<tr><td>setcookie</td><td>setcoookie cookiename hello world</td><td></td><td class="smallcode">localStorage.setItem('cookiename','hello world');</td><tr>
+			<tr><td>getcookie</td><td>getcookie $myvariable cookiename</td><td></td><td class="smallcode">myvariable = localStorage.cookiename;</td><tr>
+			
+			
+			
+			<tr><th>Misc Functions</th><th>Usage</th><th>Explanation</th><th>Compiled Code</th><tr>
+			<tr><td>randomnumber</td><td>randomnumber $myvariable 52</td><td>Generates a random number between 1 and the second variable, in this example it would set a random number between 1 and 52.</td><td class="smallcode">myvariable = Math.floor(Math.random() * 52 + 1);</td><tr>
+			<tr><td>geturlparams</td><td>geturlparams myobject</td><td>This will take url paramaters from the page i.e. if you load mypage.htm?myparam=hello&myparam2=world, then it will load "hello" into the variable myobject.myparam and myobject.myparam2 = world.</td><td class="smallcode">myobject = cS.getUrlParams();</td><tr>
+			<tr><td>password</td><td>password $myvariable</td><td>Generates a random alphanumeric 10 character string for use with passwords or random string assignments.</td><td class="smallcode">myvariable = cS.genPassword();</td><tr>
+			<tr><td>date</td><td>date $myvariable datestring</td><td>Sets the current date and time to a variable. datestring is optional and will default to 25/01/2015 if nothing is given.</td><td class="smallcode">myvariable = new Date(datestring);</td><tr>
+			<tr><td>scroll</td><td>scroll to #myid</td><td>Animates a nice scroll down or up the page. The to is optional so you can use scroll top, or scroll to top. Options include top, bottom, #element id</td><td class="smallcode">cS.scrollTo(document.getElementBydId('myid').scrollTop;</td><tr>
+			<tr><td>fadein</td><td>fadein</td><td>Animates a fade in for the target element</td><td class="smallcode">cS.fadeIn(target);</td><tr>
+			<tr><td>fadeout</td><td>fadeout</td><td>Animates a fade out for the target element</td><td class="smallcode">cS.fadeOut(target);</td><tr>
+			<tr><td>log</td><td>log This will go to console</td><td>Logs a message to the system console. Can also be used with Node.js to output text</td><td class="smallcode">console.log('This will go to console');</td><tr>
+			<tr><td>dance</td><td>dance</td><td>Stupid code to make an element dance around the screen. Kids love it, don't know why...</td><td class="smallcode">setInterval(function(){ target" + csUniq + ".style.display = target" + csUniq + ".style.display === 'none' ? '' : 'none'; }, 1000);</td><tr>
+			<tr><td>flash</td><td>flash</td><td>Slightly more useful code to toggle display none on and off every second.</td><td class="smallcode">target" + csUniq + ".style.transform = 'rotate(' + Math.floor(Math.random() * 90 -45) + 'deg)'; }, 100);</td><tr>
+			<tr><td>calculate</td><td>calculate $myanswer 2+4</td><td>Uses eval to run JS code from a string. Can be used to do maths or to execute code from text.</td><td class="smallcode">$myanswer = eval('2+4');</td><tr>
+			<tr><td>add</td><td>add $myvariable 7</td><td>Adds to a numerical variable</td><td class="smallcode">myvariable += 7;</td><tr>
+			<tr><td>minus</td><td>minus $myvariable 7</td><td>Takes away from a numerical variable</td><td class="smallcode">myvariable -= 7;</td><tr>
+			<tr><td></td><td></td><td></td><td class="smallcode"></td><tr>
+			<tr><td></td><td></td><td></td><td class="smallcode"></td><tr>
+			<tr><td></td><td></td><td></td><td class="smallcode"></td><tr>
+			<tr><td></td><td></td><td></td><td class="smallcode"></td><tr>
+			<tr><td></td><td></td><td></td><td class="smallcode"></td><tr>
+			<tr><td></td><td></td><td></td><td class="smallcode"></td><tr>
+
+
+			</table>
+		<section>
+		
+		
+
+		<div style="margin-top:50px;"> </div>
+
+
+	<!-- Footer -->
+    <section class="footer">
+        <div class="logo">ChildScript</div>
+        <div class="menu-footer">
+          <a href="index.htm#home">Home</a>
+          <a href="index.htm#menu">About</a>
+          <a href="whiteboard.htm?noads=1">Whiteboard</a>
+          <a href="lessons.htm">Lessons</a>
+          <a href="index.htm#documentation">Documentation</a>
+		  <a href="lessonplans/ChildScriptQuickStartGuide.pdf">Quick Start Guide</a>
+		  <a href="news.htm">News</a>
+		  <a href="contact.php">Contact</a>
+		  <br /><br />
+		  <i><a href="contact.php">We want your feedback, click here to report bugs or make suggestions</a></i>
+        </div>
+        <div class="copyright">© 2015-<span id="_this-year"></span> <script>document.getElementById('_this-year').innerHTML = new Date().getFullYear();</script>. All Rights Reserved</div>
+    </section>    
+	<div id="feedbackbutton"><a href="contact.php">Feedback</a></div>
+
+	
+	</div>
+	</section>
+
+</div>
+
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-48537439-8', 'auto');
+  ga('send', 'pageview');
+
+</script>
+</body>
+</html>

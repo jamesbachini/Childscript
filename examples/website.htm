@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ChildScript Example Website</title>
+<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+<meta name="description" content="An example website coded with childscript and html. A showcase of what you can do on the web with childscript.">
+<script src="http://childscript.com/childscript.js"></script>
+<script src="http://maps.googleapis.com/maps/api/js"></script>
+<script type="childscript">
+margin 0
+background website_bkg.jpg
+font Arial
+place div header
+place div logo
+write Example ChildScript Website
+fontsize 24px
+padding 5px 20px
+fontweight bold
+colour white
+target #header
+place div menu
+width 100%
+link Home website.htm
+link About Us website.htm?page=aboutus
+link Blog website.htm?page=blog
+link Gallery website.htm?page=gallery
+link Contact website.htm?page=contact 
+link ChildScript http://childscript.com 
+background rgba(0,0,0,0.3)
+lineheight 40px
+fontweight bold
+margin 5px 0px
+padding left 10px
+target #menu:a
+margin 0px 10px
+padding 5px 20px
+colour black
+nounderline
+borderradius 2
+background rgba(255,255,255,0.8)
+target reset
+place div content
+fadein
+padding 5px 25px
+margin 20px
+minheight 430px
+background rgba(255,255,255,0.9)
+borderradius 2
+border 1
+geturlparams gets
+set rubbishtext <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?</p><p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestia.</p>
+if gets.page exists {
+  if gets.page equals aboutus {
+    target #content
+    write <h1>About Us</h1>
+	write <div id="googleMap"></div>
+	target #googleMap
+	width 400
+	height 300
+	float right
+	target #content
+	function initialize() {
+	  var mapProp = {
+		center:new google.maps.LatLng(51.508742,-0.120850),
+		zoom:12,
+		mapTypeId:google.maps.MapTypeId.ROADMAP
+	  };
+	  var map=new google.maps.Map(document.getElementById("googleMap"),mapProp);
+	}
+	google.maps.event.addDomListener(window, 'load', initialize);
+    write <p>So this page includes a map which is placed by using the Google Maps API. You can see the code above this text in the source code. All you need to do to change the position of the map is to change the latitude and longitude in the code. You can also zoom closer in and do a whole host of other things with Google maps but we have kept it pretty simple for this example.</p><p>You can also see the blog which is pretty simple to create and just works as one really long page. If you have longer blog articles you could link them off to separate pages using links and divs like we have the rest of the pages on this site.</p><p>The gallery is setup for images 600x400. If you have a lot of files or files of different files it might be an idea to make thumbnails using an image editor and then onmouseover or onclick changing the src to the larger file using the setattribute command. This will reduce page load times for a large gallery.</p><p>The contact form page will require a serverside script if you want it to email you. The easiest way to do this is to just use a PHP file and change the target setting to that PHP file. There are loads of php mail scripts online. We will probably create a node.js one eventually using childscript too.</p>
+  } else if gets.page equals blog {
+    target #content
+    write <h1>Blog</h1>
+    write <h2>26th August 2015</h2>
+	write <h3>My Blog Post</h3>
+    write <p>This text is meant to look like rubbish, it is called Lorem Ipsum text. You can generate it when creating templates for websites by googling lorem ipsum generator. $rubbishtext</p>
+    write <h2>24th August 2015</h2>
+ 	write <h3>Just Another Post</h3>
+    write <p>$rubbishtext</p>
+    write <h2>21st August 2015</h2>
+ 	write <h3>Welcome To The Blog</h3>
+    write <p>$rubbishtext</p>
+
+  } else if gets.page equals gallery {
+    target #content
+    write <h1>Gallery</h1>
+	set photos ['website_gallerya.jpg','website_galleryb.jpg','website_galleryc.jpg']
+	foreach photos as photo {
+  	  target #content
+	  setstring $img '<img src="' + photo + '" style="height: 200px\; width: 300px\; transition: all 1s ease\;" onmouseover="this.style.height = \'400px\'\; this.style.width = \'600px\'\;" onmouseout="this.style.height = \'200px\'\; this.style.width = \'300px\'\;" />'
+	  write $img
+	}
+ } else if gets.page equals contact {
+    target #content
+    write <h1>Contact Us</h1>
+	write <p>Please enter your contact details</p>
+	write <form action="website.htm" method="get"><input type="hidden" name="page" value="thanks" /><table><tr><td>Name</td><td><input type="text" name="name" /></td></tr><tr><td>Email</td><td><input type="text" name="email" /></td></tr><tr><td>Message</td><td><textarea name="message" id="message"></textarea></td></tr><tr><td> </td><td><input type="submit" value="Send Message" /></td></tr></table></form>
+	target #message
+	width 400px
+	height 200px
+   } else if gets.page equals thanks {
+    target #content
+    write <h1>Thank you</h1>
+	write <p>Thanks for sending a message. A member of our team will get back to you as soon as possible.</p>
+   }
+} else {
+  write <h1>Home Page</h1>
+  write <p>This website has been designed completely in childscript. <a href="view-source:website.htm" target="_blank">Click here to view the source code</a>. You will notice that the childscript code has been placed on a standard HTML template. So after designing the site on the whiteboard we have copied the code and pasted it into a standard .htm file which can be loaded via a web browser.</p><p>Once you have saved the file to a local computer to turn into a real working website you will need to register a domain from Godaddy, namecheap or 123-reg. All these companies will also be able to provdie hosting which is required to serve your files on a remote computer called a web host. A web host is a computer that is turned on and connected to the internet 24/7 so visitors can always reach the host. Costs for a domain name are approx £10/year and hosting is approx £50/year.</p><p>If you want to create your own website like this why not copy the source code and save it in a text editor (we recommend Notepad++ as the best text editor, although notepad which is found on all windows computers will work too.) to a file called index.htm You can then use the text editor to change the parts of the site you need to make it your own. Changing the text, page titles, images and background shouldn't be too hard. You can then test your site by opening the index.htm file in a browser like Internet Explorer, Firefox or Chrome. If it all looks good you can upload the files to a web host and point a domain name at the site.</p>
+}
+
+target reset
+place div footer
+position fixed
+bottom 0px;
+height 60px
+fontsize 12px
+background linear-gradient(to top, rgba(0,0,0,1) 0%,rgba(0,0,0,0.5) 100%)
+colour white
+width 100%
+textalign center
+padding top 20px
+link Home website.htm
+link About Us website.htm?page=aboutus
+link Blog website.htm?page=blog
+link Gallery website.htm?page=gallery
+link Contact website.htm?page=contact 
+write <br><br>Copyright 2015
+target #footer:a
+padding 0px 20px
+fontweight bold
+colour #FFF
+nounderline
+</script>
+</head>
+<body>
+</body>
+</html>

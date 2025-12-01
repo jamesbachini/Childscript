@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- Begin Inspectlet Embed Code -->
+<script type="text/javascript" id="inspectletjs">
+var language = window.navigator.userLanguage || window.navigator.language;
+if (language == 'en-GB') {
+window.__insp = window.__insp || [];
+__insp.push(['wid', 953091651]);
+(function() {
+function __ldinsp(){var insp = document.createElement('script'); insp.type = 'text/javascript'; insp.async = true; insp.id = "inspsync"; insp.src = ('https:' == document.location.protocol ? 'https' : 'http') + '://cdn.inspectlet.com/inspectlet.js'; var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(insp, x); };
+document.readyState != "complete" ? (window.attachEvent ? window.attachEvent('onload', __ldinsp) : window.addEventListener('load', __ldinsp, false)) : __ldinsp();
+
+})();
+}
+</script>
+<!-- End Inspectlet Embed Code -->
+<meta charset="UTF-8">
+<title>Childscript - Programming for Kids</title>
+<meta name="description" content="Experiment with the childscript programming language and learn coding using the interactive whiteboard. Write childscript code in the left box and it will execute and display in the right box when you click reload">
+<link href='https://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css'>
+<script src="childscript.js" ></script>
+<script>
+var csWhiteBoardCode = cS.multiLine(function() {/*!
+// This Site Runs On ChildScript!
+
+function restoreSession {
+	getcookie myCode myCode
+	target #mycode;
+	if myCode exists {
+        sethtml $myCode;
+	} else {
+	  sethtml type Welcome to childscript.com
+	}
+}
+
+function storeSession myCode {
+	setcookie myCode $myCode
+}
+
+//dont think this is used
+function htmlDecode input {
+  var e = document.createElement('div');
+  e.innerHTML = input;
+  return e.childNodes.length === 0 ? "" : e.childNodes[0].nodeValue;
+}
+
+function cleanMyCode(myCode) {
+	goodCode = myCode.trim().replace(/<br/ig, '\n<br').replace(/<p/ig, '\n<p$0').replace(/<div/ig, '\n<div$0').replace(/(<([^>]+)>)/ig, "").split('<p>').join("\n").split('</p>').join("").split('<div>').join("\n").split('</div>').join("").split('<br>').join("\n").split('<br />').join("\n").split('<br/>').join("\n").split('&lt\;').join('<').split('&gt\;').join('>').split('&quot\;').join('"').split('&amp\;').join('&');
+	return goodCode
+}
+
+function reloadWhiteBoard {
+	target #mycode; gethtml myCode
+	start storeSession csFuncReturn myCode
+	target #loadingicon
+	display block
+	location.reload();
+}
+
+function runWhiteBoard speed {
+	set target document.getElementById('whiteboard')
+	target #mycode;
+	gethtml myCode
+	start storeSession csFuncReturn myCode
+	target #whiteboard; sethtml
+	start cleanMyCode goodCode myCode
+	formattedCode = '<script type="childscript">' + goodCode + '<\/script>';
+	target #compiledcode; sethtml $formattedCode
+	start cS.load foobar formattedCode;
+}
+
+function show what {
+	target $what;
+	display block;
+}
+function hide what {
+	target $what;
+	display none;
+}
+
+
+geturlparams get
+
+
+target #mycode; onfocus {
+	start hideAllMenus
+}
+target #whiteboard; onclick {
+	start hideAllMenus
+}
+
+
+target #mycode
+if get.load exists {
+	var stateObj = { foo: "bar" }; history.pushState(stateObj, "Childscript Whiteboard", "whiteboard.htm");
+	setstring csFile 'examples/' + get.load + '.cs'
+	ajaxget rawcode $csFile
+	exCode = rawcode.split("\n").join("<br>\n").split('  ').join('\&nbsp\;\&nbsp\;').split('<img').join('\&lt\;img').split('<strong').join('\&lt\;strong'); // possibly more html that might be rendered in mycode box
+	target #mycode
+	sethtml $exCode
+	target #whiteboard
+} else if get.clear exists {
+	var stateObj = { foo: "bar" }; history.pushState(stateObj, "Childscript Whiteboard", "whiteboard.htm");
+	start clearWhiteBoard
+} else {
+	start restoreSession
+}
+
+function hideAllMenus {
+    set preCsE $csE
+	target #dropdownmenu; display none;
+	target #submenu; display none;
+	target #helpbox; display none;
+	target #popupbox; display none;
+	target #whiteboard;
+	set csE $preCsE
+}
+
+
+function dropDown menuname {
+	start hideAllMenus
+	target #dropdownmenu; display block;
+	if $menuname equals file {
+		left 12
+		sethtml <div class="ddbutton" onclick="clearWhiteBoard()\;">New</div><div class="ddbutton" onclick="load()\;">Load From Local Computer</div><div class="ddbutton" onclick="loadTxt()\;">Load From Text File</div><div class="ddbutton" onclick="saveAs(0)\;">Save To Local Computer</div><div class="ddbutton" onclick="publishTxt()\;">Save To Text File</div><div class="ddbutton" onclick="printPage()\;">Print</div>
+	} else if menuname equals functions {
+		left 60
+		sethtml <div class="ddbutton" onclick="subMenu('basics')\;">Basics</div><div class="ddbutton" onclick="subMenu('core')\;">Core</div><div class="ddbutton" onclick="subMenu('html')\;">HTML</div><div class="ddbutton" onclick="subMenu('css')\;">CSS</div><div class="ddbutton" onclick="subMenu('record')\;">Record</div><div class="ddbutton" onclick="subMenu('draw')\;">Draw</div><div class="ddbutton" onclick="subMenu('string')\;">String</div><div class="ddbutton" onclick="subMenu('array')\;">Array</div><div class="ddbutton" onclick="subMenu('object')\;">Object</div><div class="ddbutton" onclick="subMenu('json')\;">JSON</div><div class="ddbutton" onclick="subMenu('ajax')\;">AJAX</div><div class="ddbutton" onclick="subMenu('localstorage')\;">LocalStorage</div><div class="ddbutton" onclick="subMenu('misc')\;">Misc</div>
+	} else if menuname equals debug {
+		left 200
+		sethtml <div class="ddbutton" onclick="csDebug = 1\; runWhiteBoard()\;">Show Compiled Code</div><div class="ddbutton" onclick="autoDebug()\;">Auto Debug</div><div class="ddbutton" onclick="showBrowserShortcuts()\;">Browser Shortcuts</div>
+	} else if menuname equals publish {
+		left 280
+		if (window.innerWidth <= 1023) {
+		left 110
+		}
+		sethtml <div class="ddbutton" onclick="publishWeb()\;">Publish Webpage</div><div class="ddbutton" onclick="publishMobile()\;">Send to Mobile</div><div class="ddbutton" onclick="publishDownload()\;">Download</div><div class="ddbutton" onclick="publishWeb()\;">Share with friends</div><div class="ddbutton" onclick="recentlyPublished()\;">Recently Published</div>
+	}
+}
+
+
+function subMenu menuname {
+	target #submenu; display block;
+	setstring $myvariable '$myvariable'
+	if menuname equals basics {
+		top 30
+		sethtml <div class="ddbutton" onclick="insertCode('type hello world')\;">type</div><div class="ddbutton" onclick="insertCode('title Heading1')\;">title</div><div class="ddbutton" onclick="insertCode('background red')\;">background</div><div class="ddbutton" onclick="insertCode('color red')\;">color (font colour)</div><div class="ddbutton" onclick="insertCode('image http://childscript.com/img/class.png')\;">image</div>
+	} else if menuname equals core {
+		top 0
+		sethtml <div class="ddbutton" onclick="insertCode('if $myvariable equals 7')\;">if</div><div class="ddbutton" onclick="insertCode('else')\;">else</div><div class="ddbutton" onclick="insertCode('elseif $myvariable equals 9')\;">elseif</div><div class="ddbutton" onclick="insertCode('while $myvariable is less than 10')\;">while</div><div class="ddbutton" onclick="insertCode('end')\;">end</div><div class="ddbutton" onclick="insertCode('function myFunc $myvariable')\;">function</div><div class="ddbutton" onclick="insertCode('return $myvariable')\;">return</div><div class="ddbutton" onclick="insertCode('start myFunc myvariablereturn myvariablesend')\;">start</div><div class="ddbutton" onclick="insertCode('do 3 times')\;">do</div><div class="ddbutton" onclick="insertCode('visit http://childscript.com')\;">visit</div><div class="ddbutton" onclick="insertCode('clear')\;">clear</div><div class="ddbutton" onclick="insertCode('remove')\;">remove</div><div class="ddbutton" onclick="insertCode('target #myvid')\;">target</div><div class="ddbutton" onclick="insertCode('alert hello world')\;">alert</div><div class="ddbutton" onclick="insertCode('ask $myvariable What is your name?')\;">ask</div><div class="ddbutton" onclick="insertCode('confirm Are you sure?')\;">confirm</div><div class="ddbutton" onclick="insertCode('onclick')\;">onclick</div><div class="ddbutton" onclick="insertCode('onhover')\;">onhover</div><div class="ddbutton" onclick="insertCode('onfocus')\;">onfocus</div><div class="ddbutton" onclick="insertCode('onkeydown {')\;">onkeydown</div><div class="ddbutton" onclick="insertCode('onkeyup {')\;">onkeyup</div><div class="ddbutton" onclick="insertCode('onkeypress {')\;">onkeypress</div><div class="ddbutton" onclick="insertCode('onscroll {')\;">onscroll</div><div class="ddbutton" onclick="insertCode('set $myvariable hello world')\;">set</div><div class="ddbutton" onclick="insertCode('settattribute myobject hello world')\;">setattribute</div><div class="ddbutton" onclick="insertCode('debug')\;">debug</div>
+	} else if menuname equals html {
+		top 0
+		sethtml <div class="ddbutton" onclick="insertCode('title My Heading')\;">title</div><div class="ddbutton" onclick="insertCode('newline')\;">newline</div><div class="ddbutton" onclick="insertCode('hr')\;">horizontalrule</div><div class="ddbutton" onclick="insertCode('italic hey')\;">italic</div><div class="ddbutton" onclick="insertCode('bold hey')\;">bold</div><div class="ddbutton" onclick="insertCode('link Click Here http://childscript.com')\;">link</div><div class="ddbutton" onclick="insertCode('place div myid')\;">place</div><div class="ddbutton" onclick="insertCode('list Shopping List')\;">list</div><div class="ddbutton" onclick="insertCode('listitem beer')\;">listitem</div><div class="ddbutton" onclick="insertCode('button click here')\;">button</div><div class="ddbutton" onclick="insertCode('getvalue $myvariable')\;">getvalue</div><div class="ddbutton" onclick="insertCode('setvalue $myvariable')\;">setvalue</div><div class="ddbutton" onclick="insertCode('gethtml $myvariable')\;">gethtml</div><div class="ddbutton" onclick="insertCode('sethtml $myvariable')\;">sethtml</div><div class="ddbutton" onclick="insertCode('formfield text $myvariable')\;">formfield</div><div class="ddbutton" onclick="insertCode('video youtube cXAdFt5ZUmk')\;">video</div>
+	} else if menuname equals css {
+		top 0
+		sethtml <div class="ddbutton" onclick="insertCode('background red')\;">background</div><div class="ddbutton" onclick="insertCode('backgroundsize cover')\;">backgroundsize</div><div class="ddbutton" onclick="insertCode('color black')\;">color</div><div class="ddbutton" onclick="insertCode('opacity 0.5')\;">opacity</div><div class="ddbutton" onclick="insertCode('border 2')\;">border</div><div class="ddbutton" onclick="insertCode('borderradius 10')\;">borderradius</div><div class="ddbutton" onclick="insertCode('font Arial')\;">font</div><div class="ddbutton" onclick="insertCode('fontsize 12')\;">fontsize</div><div class="ddbutton" onclick="insertCode('underline')\;">underline</div><div class="ddbutton" onclick="insertCode('nounderline')\;">nounderline</div><div class="ddbutton" onclick="insertCode('zindex 99')\;">zindex</div><div class="ddbutton" onclick="insertCode('lineheight 14')\;">lineheight</div><div class="ddbutton" onclick="insertCode('float right')\;">float</div><div class="ddbutton" onclick="insertCode('addclass myclass')\;">addclass</div><div class="ddbutton" onclick="insertCode('removeclass myclass')\;">removeclass</div><div class="ddbutton" onclick="insertCode('display none')\;">display</div><div class="ddbutton" onclick="insertCode('toggle')\;">toggle</div><div class="ddbutton" onclick="insertCode('position fixed')\;">position</div><div class="ddbutton" onclick="insertCode('height 20')\;">height</div><div class="ddbutton" onclick="insertCode('width 20')\;">width</div><div class="ddbutton" onclick="insertCode('maxheight 20')\;">maxheight</div><div class="ddbutton" onclick="insertCode('maxwidth 20')\;">maxwidth</div><div class="ddbutton" onclick="insertCode('minheight 20')\;">minheight</div><div class="ddbutton" onclick="insertCode('minwidth 20')\;">minwidth</div><div class="ddbutton" onclick="insertCode('textalign centre')\;">textalign</div><div class="ddbutton" onclick="insertCode('rotate -90')\;">rotate</div><div class="ddbutton" onclick="insertCode('margin right 200')\;">margin</div><div class="ddbutton" onclick="insertCode('padding left 200')\;">padding</div><div class="ddbutton" onclick="insertCode('left 100')\;">left</div><div class="ddbutton" onclick="insertCode('right 10')\;">right</div><div class="ddbutton" onclick="insertCode('top 10')\;">top</div><div class="ddbutton" onclick="insertCode('bottom 10')\;">bottom</div><div class="ddbutton" onclick="insertCode('focus')\;">focus</div><div class="ddbutton" onclick="insertCode('unfocus')\;">unfocus</div>
+	} else if menuname equals record {
+		top 95
+		sethtml <div class="ddbutton" onclick="insertCode('record')\;">record</div><div class="ddbutton" onclick="insertCode('repeat')\;">repeat</div><div class="ddbutton" onclick="insertCode('play 3')\;">play</div>
+	} else if menuname equals draw {
+		top 115
+		sethtml <div class="ddbutton" onclick="insertCode('draw car')\;">draw</div><div class="ddbutton" onclick="insertCode('move car right')\;">move</div><div class="ddbutton" onclick="insertCode('remove car')\;">remove</div>
+	} else if menuname equals string {
+		top 145
+		sethtml <div class="ddbutton" onclick="insertCode('setstring $myvariable ...')\;">setstring</div><div class="ddbutton" onclick="insertCode('replace $myvariable badword goodword')\;">replace</div><div class="ddbutton" onclick="insertCode('trim mystring')\;">trim</div><div class="ddbutton" onclick="insertCode('split myarray mystring mydeliminator')\;">split</div><div class="ddbutton" onclick="insertCode('join mystring myarray mydeliminator')\;">join</div>
+	} else if menuname equals array {
+		top 160
+		sethtml <div class="ddbutton" onclick="insertCode('shuffle myarray')\;">shuffle</div><div class="ddbutton" onclick="insertCode('randomvalue myarray $myvariable')\;">randomvalue</div><div class="ddbutton" onclick="insertCode('push myarray $myvariable')\;">push</div><div class="ddbutton" onclick="insertCode('pop myarray $myvariable')\;">pop</div><div class="ddbutton" onclick="insertCode('foreach myarray as $myvariable')\;">foreach</div><div class="ddbutton" onclick="insertCode('newarray myarray')\;">newarray</div><div class="ddbutton" onclick="insertCode('arraylength myarray $myvariable')\;">arraylength</div>
+	} else if menuname equals object {
+		top 200
+		sethtml <div class="ddbutton" onclick="insertCode('newobject myobject')\;">newobject</div><div class="ddbutton" onclick="insertCode('objectlength myobject $myvariable')\;">objectlength</div>
+	} else if menuname equals json {
+		top 220
+		sethtml <div class="ddbutton" onclick="insertCode('jsonencode $myvariable myobject')\;">jsonencode</div><div class="ddbutton" onclick="insertCode('jsondecode myobject $myvariable')\;">jsondecode</div>
+	} else if menuname equals ajax {
+		top 240
+		sethtml <div class="ddbutton" onclick="insertCode('ajaxget $myvariable exampleurl/myfile.cs')\;">ajaxget</div><div class="ddbutton" onclick="insertCode('ajaxpost $myvariable exampleurl/myform.njs user=admin')\;">ajaxpost</div>
+	} else if menuname equals localstorage {
+		top 260
+		sethtml <div class="ddbutton" onclick="insertCode('setcookie cookiename hello world')\;">setcookie</div><div class="ddbutton" onclick="insertCode('getcookie $myvariable cookiename')\;">getcookie</div>
+	} else if menuname equals misc {
+		top 260
+		sethtml <div class="ddbutton" onclick="insertCode('randomnumber $myvariable 52')\;">randomnumber</div><div class="ddbutton" onclick="insertCode('geturlparams myobject')\;">geturlparams</div><div class="ddbutton" onclick="insertCode('password $myvariable')\;">password</div><div class="ddbutton" onclick="insertCode('date $myvariable datestring')\;">date</div><div class="ddbutton" onclick="insertCode('scroll to #myid')\;">scroll</div><div class="ddbutton" onclick="insertCode('fadein')\;">fadein</div><div class="ddbutton" onclick="insertCode('fadeout')\;">fadeout</div><div class="ddbutton" onclick="insertCode('log This will go to console')\;">log</div><div class="ddbutton" onclick="insertCode('dance')\;">dance</div><div class="ddbutton" onclick="insertCode('flash')\;">flash</div><div class="ddbutton" onclick="insertCode('add $myvariable 4')\;">add</div><div class="ddbutton" onclick="insertCode('minus $myvariable 7')\;">minus</div><div class="ddbutton" onclick="insertCode('')\;"></div>
+	}
+}
+
+function insertCode csCode {
+	target #mycode
+	setstring csCode '<br>'+csCode
+	write $csCode
+	start prepWhiteBoard
+}
+
+function clearWhiteBoard {
+	start hideAllMenus
+	confirm Are you sure you want to reset the whiteboard? {
+		target #mycode; sethtml 
+		target #whiteboard; sethtml 
+		background white
+	}
+	start prepWhiteBoard
+}
+
+function load {
+	target #popupbox
+	display block
+	sethtml <div class="closebutton" onclick="hide('popupbox')">X</div><h2>Load Code</h2>
+	if localStorage.myfiles exists {
+		getcookie jsonfiles myfiles
+		jsondecode window.csFiles $jsonfiles
+		foreach csFiles as file {
+			write <span class="loadfile" onclick="editCode('$file.name')\;"><img src="img/file.png" /><br>$file.name<div span class="smalldate">$file.date</div></span>
+		}
+	} else {
+		write No files saved to this computer...
+	}
+}
+
+function recentlyPublished {
+	target #popupbox	
+	display block
+	sethtml <div class="closebutton" onclick="hide('popupbox')">X</div><h2>Recently Published</h2>
+	if localStorage.myfiles exists {
+		getcookie jsonfiles myfiles
+		jsondecode files $jsonfiles
+	} else {
+		newobject files
+	}
+	if files.published exists {
+		recPubArr = files.published.split('[*]');
+		foreach recPubArr as comboLine {
+			comboArr = comboLine.split('[,]');
+			rcFile = comboArr[0];
+			rcRef = comboArr[1];
+			if (rcFile.length > 1) {
+				setstring rcHtml '<div class="recentlypublished"><strong>' + rcFile + '</strong> - <a href="http://childscript.com/code/index.htm?u=' + rcRef + '" target="_blank">http://childscript/code/index.htm?u=' + rcRef + '</a> - <a href="http://childscript.com/code/index.htm?u=' + rcRef + '" target="_blank">Web</a> | <a href="http://childscript.com/code/mobile.htm?u=' + rcRef + '" target="_blank">Mobile</a> | <a href="http://childscript.com/code/download.php?u=' + rcRef + '" target="_blank">Download</a></div>'
+				write $rcHtml
+			}
+		}
+	} else {
+		write No records of any recently published files on this computer.
+	}
+}
+	
+function saveAs urlref {
+	if localStorage.myfiles exists {
+		getcookie jsonfiles myfiles
+		jsondecode files $jsonfiles
+	} else {
+		newobject files
+	}
+	if $files.csCurrent exists {
+		myfilename = prompt("Use existing filename or choose a new one?", files.csCurrent);
+	} else {
+		ask myfilename Please enter a filename?
+	}
+	if myfilename exists {
+		if myfilename does not contain .cs {
+			myfilename = myfilename + '.cs';
+		}
+		if $files[myfilename] exists {
+			confirm Are you sure you want to overwrite the existing file {
+			} else {
+				return;
+			}
+		}
+		newobject $files[myfilename]
+		set $files[myfilename].name $myfilename
+		target #mycode
+		gethtml rawCode
+		set $files[myfilename].code $rawCode
+		set $files[myfilename].urlref $urlref
+		if urlref does not equal 0 {
+			if files.published exists {
+				files.published += myfilename + '[,]' + urlref + '[*]';
+			} else {
+				files.published = myfilename + '[,]' + urlref + '[*]';
+			}
+		}
+		date today
+		set $files[myfilename].date $today
+		set $files.csCurrent $myfilename
+		jsonencode jsonfiles $files
+		setcookie myfiles $jsonfiles
+		alert Saved as $files[myfilename].name
+		//start prepWhiteBoard
+	}
+}
+
+function publishMain {
+	target #mycode
+	gethtml rawcode
+	start cleanMyCode goodCode myCode
+	jsonencode jsoncode $goodCode
+	jsoncode = encodeURIComponent(jsoncode);
+	ajaxpost urlref code/save.php code=$jsoncode
+	if (urlref.length <= 6) {
+		start saveAs foo $urlref
+		return $urlref
+	}
+}
+
+function publishWeb {
+	start publishMain urlref
+	target #popupbox
+	display block
+	sethtml <div class="closebutton" onclick="hide('popupbox')">X</div><h2>Your page is on the web!</h2>
+	write The link to your page is: <a href="http://childscript.com/code/index.htm?u=$urlref" target="_blank">http://childscript/code/index.htm?u=$urlref</a>
+	write <br><br><br><br><div class="sharebuttons"><h3>Share Your Page With Friends</h3><a href="https://twitter.com/share?url=http://childscript.com/code/index.htm?u=$urlref&amp\;name=ChildScript.com&amp\;hashtags=childscript" target="_blank" class="sharebutton"><img src="img/twitter.png" alt="Twitter" /></a><a href="http://www.facebook.com/sharer.php?u=http://childscript.com/code/index.htm?u=$urlref" target="_blank" class="sharebutton"><img src="img/facebook.png" alt="Facebook" /></a><a href="http://reddit.com/submit?url=http://childscript.com/code/index.htm?u=$urlref&amp\;title=Childscript.com" target="_blank" class="sharebutton"><img src="img/reddit.png" alt="Reddit" /></a><a href="http://www.linkedin.com/shareArticle?mini=true&amp\;url=http://childscript.com/code/index.htm?u=$urlref" target="_blank" class="sharebutton"><img src="img/linkedin.png" alt="LinkedIn" /></a><a href="mailto:?Subject=ChildScript&amp\;Body=http://childscript.com/code/index.htm?u=$urlref&amp\;title=Childscript.com" target="_blank" class="sharebutton"><img src="img/email.png" alt="Email" /></a></div>
+}
+function publishMobile {
+	start publishMain urlref
+	target #popupbox
+	display block
+	sethtml <div class="closebutton" onclick="hide('popupbox')">X</div><h2>Your page is ready to be viewed on a mobile phone!</h2>
+	write The link to your page is: <a href="http://childscript.com/code/mobile.htm?u=$urlref" target="_blank">http://childscript/code/mobile.htm?u=$urlref</a>
+	write <br><br><br><br><div class="sharebuttons"><h3>Share Your Page With Friends</h3><a href="https://twitter.com/share?url=http://childscript.com/code/index.htm?u=$urlref&amp\;name=ChildScript.com&amp\;hashtags=childscript" target="_blank" class="sharebutton"><img src="img/twitter.png" alt="Twitter" /></a><a href="http://www.facebook.com/sharer.php?u=http://childscript.com/code/index.htm?u=$urlref" target="_blank" class="sharebutton"><img src="img/facebook.png" alt="Facebook" /></a><a href="http://reddit.com/submit?url=http://childscript.com/code/index.htm?u=$urlref&amp\;title=Childscript.com" target="_blank" class="sharebutton"><img src="img/reddit.png" alt="Reddit" /></a><a href="http://www.linkedin.com/shareArticle?mini=true&amp\;url=http://childscript.com/code/index.htm?u=$urlref" target="_blank" class="sharebutton"><img src="img/linkedin.png" alt="LinkedIn" /></a><a href="mailto:?Subject=ChildScript&amp\;Body=http://childscript.com/code/index.htm?u=$urlref&amp\;title=Childscript.com" target="_blank" class="sharebutton"><img src="img/email.png" alt="Email" /></a></div>
+}
+function publishDownload {
+	start publishMain urlref
+	target #popupbox
+	display block
+	sethtml <div class="closebutton" onclick="hide('popupbox')">X</div><h2>Your page is ready to be downloaded:</h2>
+	write The link to your page is: <a href="http://childscript.com/code/download.php?u=$urlref" target="_blank">http://childscript/code/download.php?u=$urlref</a>
+}
+
+function publishTxt {
+	start publishMain urlref
+	target #popupbox
+	display block
+	sethtml <div class="closebutton" onclick="hide('popupbox')">X</div><h2>Your source code is ready to be downloaded:</h2>
+	write Click here to download txt file: <a href="http://childscript.com/code/download.php?txt=1&u=$urlref" target="_blank">http://childscript/code/download.php?txt=1&u=$urlref</a>
+}
+
+function loadTxt {
+	if (window.File && window.FileReader && window.FileList && window.Blob) {
+		target #popupbox
+		display block
+		sethtml <div class="closebutton" onclick="hide('popupbox')">X</div><h2>Choose a file:</h2>
+		write Select a file: <input type="file" id="fileInput">
+		// File.API Code
+		var fileInput = document.getElementById('fileInput');
+		fileInput.addEventListener('change', function(e) {
+			var file = fileInput.files[0];
+			var reader = new FileReader();
+			reader.onload = function(e) {
+				var rawcode = reader.result;
+				exCode = rawcode.split("\r").join("").split("\n").join("<br>\n").split('  ').join('\&nbsp\;\&nbsp\;').split('<img').join('\&lt\;img').split('<strong').join('\&lt\;strong'); // possibly more html that might be rendered in mycode box
+				target #mycode
+				sethtml $exCode
+				hide('popupbox');
+				start prepWhiteBoard
+			}
+			reader.readAsText(file);
+		});
+	} else {
+	  alert Load from text file is not supported in this browser.
+	}
+}
+function showBrowserShortcuts {
+	target #popupbox
+	display block
+	sethtml <div class="closebutton" onclick="hide('popupbox')">X</div><h2>Browser Debug Shortcuts</h2>
+	write <h3>Chrome</h3>Opening the  panel of Chromes DevTools:<br>Windows: <strong>Ctrl + Shift + J</strong><br>Mac OS: <strong>Cmd + Opt + J</strong><h3>Firefox</h3>Opening the console panel in Firefoxs Developer Tools:<br>Windows: <strong>Ctrl + Shift + K</strong><br>Mac OS: <strong>Cmd + Opt + K</strong><h3>Internet Explorer</h3>Opening the console panel in IEs Developer Tools:<br>Windows: <strong>F12, then click on the console tab</strong><h3>Safari</h3>Note:To view the console in Safari, you have to enable the Show Develop menu in menu bar setting in the Advanced panel of Safaris preferences<br>Opening the console panel in Safari’s Web Inspector:<br>Mac OS: <strong>Cmd + Opt + C</strong>
+}
+
+function autoDebug {
+	alert You have to find your own bugs for now!!
+}
+
+function editCode filename
+	target #mycode
+	set $rawCode $csFiles[filename].code
+	goodCode = rawCode.split('&').join('&amp\;').split('"').join('&quot\;').split('>').join('&gt\;').split('<').join('&lt\;').split("\n").join('<br>');
+	sethtml $rawCode
+	start prepWhiteBoard
+}
+
+function printPage {
+	start hideAllMenus
+	window.print();
+	start prepWhiteBoard
+}
+
+function loadBackgroundSelector {
+	target #popupbox
+	display block
+	sethtml <div class="closebutton" onclick="hide('popupbox')">X</div><h2>Select a background:</h2>
+	setstring csBkgs 'red,black,white,lightblue,green,grey,pink,beach,beanstalk,birds,blackboard,bluesmoke,canyon,castles,church,city,cityview,class,clouds,concert,desert,doorway,downtown,earth,farm,fire,flowers,golf,greendots,haunted,hill,island,jungle,lake,library,london,moon,mountains,newyork,ocean,pad,paris,park,path,picnic,playground,radar,room,sea,seafront,snow,space,sunrise,sunset,traintracks,warp,wave,windmills,woods'
+	split csBkgsArray csBkgs ,
+	foreach csBkgsArray as $myBkg {
+		setstring bkgHtml '<img src="background/'+myBkg+'.jpg" onclick="insertCode(\'background '+myBkg+'\')\; hide(\'popupbox\')\;" class="bkgthumbnail" />'
+		write $bkgHtml
+	}
+}
+
+function loadIconSelector {
+	target #popupbox
+	display block
+	sethtml <div class="closebutton" onclick="hide('popupbox')">X</div><h2>Select an icon:</h2>
+	setstring csIcons 'alarmclock,ambulance,ant,antelope,apple,arrow,banana,bart,basketball,bat,beachball,beer,bell,boat,book,bread,bucket,bugatti,bumblebee,burger,calender,cap,car,cards,caribiner,cat,catapilla,character1,character2,character3,character4,character5,character6,character7,character8,character9,chart,chat,cheese,cherry,chess,child,chrysler,circle,cleaner,clef,clock,cloud,club,coffee,cog,computer,cooler,crab,cross,deathstar,dexter,diamond,disc,doctor,document,dog,donald,door,dvd,earth,egg,elephant,ferrari,film,fire,fish,flower,flowers,folder,football,garfield,gazelle,globe,goat,gold,goldfish,graph,guitar,gun,heart,hero,home,homer,horse,hotdog,house,hyundai,icecream,jellyfish,key,keyboard,king,ladybird,laptop,leaf,lemon,letter,lightbulb,lightening,lorry,magnifyingglass,man,map,mario,melon,milk,money,monster,mouse,movie,mp3,mule,music,mustang,octopus,orange,painting,paper,pear,pen,pencil,people,phone,pineapple,pirate,plum,pokemon,potion,printer,radio,rain,roach,rocket,rope,rugbyball,saleen,sandals,sandcastle,santa,scissors,scoobydoo,search,seven,shark,sheep,shell,ship,shutdown,smiley,smurf,snowflake,snowman,socket,sonic,spaceship,spade,spanner,speaker,spider,spiderman,splat,square,standby,star,starfish,strawberry,submarine,sun,table,tank,tattoo,taz,teacher,tennisball,tick,tinkerbell,tng,toad,toast,toilet,tools,treasure,tree,triangle,truck,turtle,tutorials,tux,tv,up,user,utilities,warning,watermelon,whale,window,xmastree'
+	split csIconsArray csIcons ,
+	foreach csIconsArray as $myIcon {
+		setstring iconHtml '<img src="art/'+myIcon+'.png" onclick="insertCode(\'draw '+myIcon+'\')\; hide(\'popupbox\')\;" class="iconthumbnail" />'
+		write $iconHtml
+	}
+}
+
+
+function prepWhiteBoard {
+	start hideAllMenus
+	target #mycode
+	target #whiteboard
+}
+start prepWhiteBoard
+start runWhiteBoard
+
+
+*/});
+
+document.onreadystatechange = function () {
+	if (document.readyState == "complete") {
+	    target = 'document.getElementById(\'whiteboard\')';
+		cS.run(csWhiteBoardCode);
+	}
+}
+</script>
+<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+<!-- section menu -->
+<section class="menu">
+<div class="menu-content">
+<div class="logo">ChildScript.com</div>
+  <ul id="menu">
+	<li><a href="index.htm">Home</a></li>
+	<li><a href="lessons.htm">Lessons</a></li>
+	<li><a href="documentation.htm">Documentation</a></li>
+  </ul>
+</div>
+</section>
+
+
+<section class="whiteboard-page">
+	<div id="containerleft">
+		<div id="toolbar">
+			<span class="toolbutton" onclick="dropDown('file');">File</span>
+			<span class="mobhide toolbutton" onclick="dropDown('functions');">Functions</span>
+			<span class="toolbutton" onclick="reloadWhiteBoard();">Reload</span>
+			<span class="mobhide toolbutton" onclick="dropDown('debug');">Debug</span>
+			<span class="toolbutton" onclick="dropDown('publish');">Publish</span>
+			<span class="mobhide toolbutton" onclick="show('helpbox');">Help</span>
+			<span class="mobunhide toolbutton" onclick="show('helpbox');">?</span>
+		</div>
+		<div id="dropdownmenu"></div>
+		<div id="submenu"></div>
+		<div id="popupbox" style="overflow: scroll;"></div>
+		<div contenteditable="true" id="mycode" spellcheck="false"></div>
+		<div id="compiledcode"></div>
+	</div>
+	<div id="buttonbox1">
+		<button type="button" id="loadbutton" class="wbuttons" onclick="reloadWhiteBoard()">Reload</button><br />
+		<button type="button" id="helpbutton" class="wbuttons2" onclick="clearWhiteBoard()">Clear</button>
+		<button type="button" id="helpbutton" class="wbuttons2" onclick="show('helpbox')">Help</button>
+		<button type="button" id="helpbutton" class="wbuttons2" onclick="show('functionsbox')">Functions</button><br />
+		<button type="button" id="helpbutton" class="wbuttons2" onclick="csDebug = 1; runWhiteBoard();">Debugger</button>
+		<button type="button" id="helpbutton" class="wbuttons2" onclick="publishWeb()">Publish Online</button>
+	</div>
+	<div id="containercenter">
+		<div id="visualbar">
+			<div class="vbtop">
+				<div class="vbclose" onclick="hide('containercenter')">X</div>
+			</div>
+		 	<div class="vbspacer">| | | | |</div>
+				<img class="vbbutton" src="img/icons/format-text.png" onclick="var tmpvar = prompt('Insert text below:'); insertCode('type '+tmpvar);" title="Add Text" />
+				<img class="vbbutton" src="img/icons/invert-colors.png" onclick="var tmpvar = prompt('What colour would you like your font:'); insertCode('colour '+tmpvar);" title="Change Font Colour" />
+				<img class="vbbutton" src="img/icons/keyboard-return.png" onclick="insertCode('newline');" title="Add New Line" />
+			<div class="vbspacer">| | | | |</div>
+				<img class="vbbutton" src="img/icons/file-image-box.png" onclick="loadBackgroundSelector();" title="Add Background" />
+				<img class="vbbutton" src="img/icons/cat.png" onclick="loadIconSelector();" title="Draw an Icon or Character" />
+		 	<div class="vbspacer">| | | | |</div>
+				<img class="vbbutton" src="img/icons/instagram.png" onclick="var tmpvar = prompt('Enter a image URL:'); insertCode('image '+tmpvar);" title="Insert a Image" />
+				<img class="vbbutton" src="img/icons/filmstrip.png" onclick="var tmpvar = prompt('Enter a video reference:'); insertCode('video '+tmpvar);" title="Insert a Video" />
+				<img class="vbbutton" src="img/icons/xml.png" onclick="var tmpvar = prompt('Enter a URL for the link:'); var tmpvar2 = prompt('Enter the text/name for the link:'); insertCode('link '+tmpvar2+' '+tmpvar);" title="Insert a link" />
+			<div class="vbspacer">| | | | |</div>
+				<img class="vbbutton" src="img/icons/cube-outline.png" onclick="var tmpvar = prompt('Give your div a name or id:'); insertCode('place div '+tmpvar);" title="Insert and Target a New Div/Box" />
+				<img class="vbbutton" src="img/icons/sync.png" onclick="insertCode('target reset');" title="Target Reset" />
+			<div class="vbspacer">| | | | |</div>
+		</div>
+	</div>
+	<div id="containerright">
+		<div id="whiteboard" class="whiteboard">
+		</div>
+	</div>
+	<div id="buttonbox2">
+		<button type="button" id="loadbutton" class="wbuttons" onclick="reloadWhiteBoard()">Reload</button><br />
+		<button type="button" id="helpbutton" class="wbuttons2" onclick="clearWhiteBoard()">Clear</button>
+		<button type="button" id="helpbutton" class="wbuttons2" onclick="show('helpbox')">Help</button>
+		<button type="button" id="helpbutton" class="wbuttons2" onclick="window.open('documentation.htm#functions','_blank');">Functions</button><br />
+		<button type="button" id="helpbutton" class="wbuttons2" onclick="csDebug = 1; runWhiteBoard();">Debugger</button>
+		<button type="button" id="helpbutton" class="wbuttons2" onclick="publishWeb()">Publish Online</button>
+	</div>
+    <br><br>
+	<center>Need help with something? <a href="contact.php" target="_blank">Send us an email</a></center>
+	<br><br>
+	
+	<div id="helpbox" class="helpbox">
+		<div class="closebutton" onclick="hide('helpbox')">X</div>
+		<h3>HELP</h3>
+        <hr/>       
+		
+		<div class="docbox" id="basicsbox" onclick="window.open('documentation.htm#basics','_blank');">
+			<img class="docboximg" src="img/boy.png" />
+			<h2>Basics</h2>
+			Get started with ChildScript and learn how to code simple programmes and web pages. Follow our lessons to learn how different functions affect your code.
+		</div>
+		<div class="docbox" id="usagebox" onclick="window.open('documentation.htm#syntax','_blank');">
+			<img class="docboximg" src="img/cog.png" />
+			<h2>Usage &amp; Syntax</h2>
+			It is possible to use childscript exclusively or as a shorthand with javascript. The first word on each line acts as the function, if this is not recognised as a valid childscript function it will be executed as javascript.
+		</div>
+		<div class="docbox" id="functionsbox" onclick="window.open('documentation.htm#functions','_blank');">
+			<img class="docboximg" src="img/list.png" />
+			<h2>Functions</h2>
+			The following is a list of functions with an explanation of what each does, an example of usage and how it compiles to javascript.
+		</div>
+		<div class="docbox" id="lessonsbox" onclick="window.open('lessons.htm','_blank');">
+			<img class="docboximg" src="img/class.png" />
+			<h2>Lessons</h2>
+			Lessons are split into three classes, students, teachers and coders. Student lessons are provided for children taking their first steps into learning to code.
+		</div>
+		<div class="docbox" id="examplesbox" onclick="window.open('index.htm#portfolio','_blank');">
+			<img class="docboximg" src="img/examples.png" />
+			<h2>Examples</h2>
+			Here are some examples from a portfolio of apps and web projects built with childscript. All are provided with source code so you can see how each works.
+		</div>	
+		<div class="docbox" id="iconsbox" onclick="hideAllMenus(); loadIconSelector();">
+			<img class="docboximg" src="img/icon.png" />
+			<h2>Icon List</h2>
+			To place a sheep icon on the page simply run the command <strong>draw sheep</strong>. Here is a list of other icons you can draw.
+		</div>
+		<div class="docbox" id="bkgbox" onclick="hideAllMenus(); loadBackgroundSelector();">
+			<img class="docboximg" src="img/bkg.png" />
+			<h2>Background List</h2>
+			Here is a list of backgrounds you can use for your pages and apps. To setup a background of a beach just run <strong>background beach</strong>. It is best to do this at the start of the programme.
+		</div>
+		
+	</div>
+
+<div id="loadingicon"><img src="img/loading.gif" alt="loading..."/></div>
+
+	<!-- Footer -->
+    <section class="footer">
+        <div class="logo">ChildScript</div>
+        <div class="menu-footer">
+          <a href="index.htm#home">Home</a>
+          <a href="index.htm#menu">About</a>
+          <a href="whiteboard.htm?noads=1">Whiteboard</a>
+          <a href="lessons.htm">Lessons</a>
+          <a href="index.htm#documentation">Documentation</a>
+		  <a href="lessonplans/ChildScriptQuickStartGuide.pdf">Quick Start Guide</a>
+		  <a href="news.htm">News</a>
+		  <a href="contact.php">Contact</a>
+		  <br /><br />
+		  <i><a href="contact.php">We want your feedback, click here to report bugs or make suggestions</a></i>
+        </div>
+        <div class="copyright">© 2015-<span id="_this-year"></span> <script>document.getElementById('_this-year').innerHTML = new Date().getFullYear();</script>. All Rights Reserved</div>
+    </section>    
+	<div id="feedbackbutton"><a href="contact.php">Feedback</a></div>
+
+	
+</section>
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-48537439-8', 'auto');
+  ga('send', 'pageview');
+
+</script>
+</body>
+</html>

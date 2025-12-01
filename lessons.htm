@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- Begin Inspectlet Embed Code -->
+<script type="text/javascript" id="inspectletjs">
+var language = window.navigator.userLanguage || window.navigator.language;
+if (language == 'en-GB') {
+window.__insp = window.__insp || [];
+__insp.push(['wid', 953091651]);
+(function() {
+function __ldinsp(){var insp = document.createElement('script'); insp.type = 'text/javascript'; insp.async = true; insp.id = "inspsync"; insp.src = ('https:' == document.location.protocol ? 'https' : 'http') + '://cdn.inspectlet.com/inspectlet.js'; var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(insp, x); };
+document.readyState != "complete" ? (window.attachEvent ? window.attachEvent('onload', __ldinsp) : window.addEventListener('load', __ldinsp, false)) : __ldinsp();
+
+})();
+}
+</script>
+<!-- End Inspectlet Embed Code -->
+<meta charset="UTF-8">
+<title>ChildScript | Programming Lessons For Kids</title>
+<meta name="description" content="Coding lessons for kids. Children can learn to use the webs easiest coding language. Teacher resources and lesson plans tailored to the UK national curriculum keystage 1 and keystage 2 KS1,KS2.">
+<link href='https://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css'>
+<script src="childscript.js"></script>
+<script type="childscript">
+geturlparams gets
+if gets.load exists {
+  target #lessonslist
+  display none
+  target #lessonspage
+  display block
+  if gets.load equals lesson1 {
+    target #lessonspage
+	title Lesson 1 - Getting Started
+	place div lessoncontent
+    padding 0px 40px
+	type <strong>Step 1</strong>. Lets start by opening up a new whiteboard session <a href="whiteboard.htm?clear=1" target="_blank">Click here to open in a new tab</a><br>
+	type <strong>Step 2</strong>. Click on the left hand box on the whiteboard page and type in "title hello" without speech marks.<br>
+	type <strong>Step 3</strong>. Click the reload and the code should run placing a title on the right hand window saying hello. It should look like the below screenshot:<br>
+	write <a href="whiteboard.htm?clear=1" target="_blank"><img src="img/lesson1a.jpg" alt="Click here to open the whiteboard" /></a>
+	type <strong>Step 4</strong>. Lets go ahead and add some more code. Type each line below from the code box into the code window below title hello. When you have finished typing click reload to run your new code.
+	write <div class="command">type This is my first web page<br>newline<br>type The newline command above puts an extra gap between the text</div>
+	type <strong>Step 5</strong>. Notice how the first word of each line in the code is a command. You are telling the computer to type out the text or to add a newline. These commands are called functions and there are lots of them that do different things. Let's try some more. Click reload after completing each of the next steps.<br>
+	type <strong>Step 6</strong>. Lets use the colour command to change the font colour.
+	write <div class="command">colour blue</div>
+	type <strong>Step 7</strong>. Now we can use the background function to change the colour of the background.
+	write <div class="command">background pink</div>
+	type <strong>Step 8</strong>. Finally lets change the font to something different.
+	write <div class="command">font Times New Roman</div>
+	type <strong>Step 9</strong>. Your white board should now look something like the below screen shot. Note how you have added a title, some text and changed the style of the page.
+	image img/lesson1b.jpg
+	type <strong>Step 10</strong>. Go ahead and try changing the colours of the background and font to your favourite colours.
+  } else if gets.load equals lesson2 {
+    target #lessonspage
+	title Lesson 2 - Creating your first web page
+	place div lessoncontent
+    padding 0px 40px
+	type <strong>Step 1</strong>. In this lesson we are going to make a simple web page and publish it to the web. Start by opening up a new whiteboard session <a href="whiteboard.htm?clear=1" target="_blank">Click here to open in a new tab</a><br>
+	type <strong>Step 2</strong>. Click on the left hand box on the whiteboard page and type in "title My 1st Web Page" without speech marks.<br>
+	type <strong>Step 3</strong>. Click the reload and the code should run placing a title on the right hand window saying My 1st Web Page.<br>
+	type <strong>Step 4</strong>. Now lets add some content. Start the next line of code with type and then say whatever you want to say. 
+	type Here are some ideas for what your web page could be about:
+	list Your interests and hobbies
+	list Fashion or shopping
+	list A sports team
+	list A famous person or character
+	list A film or musician
+	newline
+	type <strong>Step 5</strong>. Make sure in the text you have used "type" for each line and you have not pressed enter without adding a new function at the start of the next line. Each new line must start with type or another function such as title. You can have multiple titles and type commands throughout the page like below:
+	write <div class="command">title My Liverpool FC Page<br>type Liverpool FC are the greatest team the world has ever seen<br>title My Favourite Player<br>type My favourite player is Jordan Henderson... since Gerrard left :(<br>type Liverpool to win the league this season!!</div>
+	type <strong>Step 6</strong>. Click reload and make sure everything is working as it should and your page is displayed. Now we can change the background and font colour.
+	write <div class="command">background red<br>colour white</div>
+	type <strong>Step 7</strong>. Now I want to use an image at the bottom of my web page. You will need a image from the web for this. Find an image on a website you like then use the right button of your mouse to click on it and bring up a menu. If using a tablet or mobile device tap and hold on the image.
+	if internetexplorer {
+		type Then click "Copy" like in the image below
+		image img/lesson2a.jpg	
+	} else if firefox {
+		type Then click "Copy Image Location" like in the image below
+		image img/lesson2b.jpg	
+	} else if chrome {
+		type Then click "Copy image URL" like in the image below
+		image img/lesson2c.jpg	
+	} else if safari {
+		type Then click "Copy Image Address" like in the image below
+		image img/lesson2d.jpg	
+	} else {
+		type Then click "Copy" or "Copy Image URL" or "Copy Image Location" or "Copy Image Address" like in the image below
+		image img/lesson2c.jpg
+	}
+	type <strong>Step 8</strong>. This will copy the image URL we can then add this to our page using the image command below type image then right click and select paste to add the URL.<br>
+	italic <span style="color: green">Note: URL stands for Uniform Resource Locator which is simply the location of something on the web. So for example Google's URL is http://www.google.com, you can type this at the top of a web browser to visit the Google search engine.</span><br>
+	write <div class="command">image http://images.dailystar.co.uk/dynamic/58/photos/41000/620x/43041.jpg</div>
+	type <strong>Step 9</strong>. Your URL will be different from the above but click reload and you should now have an image at the bottom of your web page. Check your work and make sure the page is exactly how you want it then we will publish it to the world wide web.<br>
+	type <strong>Step 10</strong>. Above the code box on the whiteboard there is a tool bar, click on the button in that toolbar which says "Publish", then click "Publish Web Page" like in the image below:
+	image img/lesson2e.jpg
+	type <strong>Step 11</strong>. An alert box will pop asking you to save and name your code. Give it a name like "myfirstwebpage" and then it will publish your page to the web and a new URL will pop up. Mine was published to: <a href="http://childscript.com/code/index.htm?u=rUccj" target="_blank">http://childscript.com/code/index.htm?u=rUccj</a>
+	
+  } else if gets.load equals lesson3 {
+    target #lessonspage
+	title Lesson 3 - Making Icons Dance
+	place div lessoncontent
+    padding 0px 40px
+	type <strong>Step 1</strong>. In this lesson we will be setting up a page background and then choosing an icon to place on the page. We will then add some animation to that icon. Start by opening up a new whiteboard session <a href="whiteboard.htm?clear=1" target="_blank">Click here to open in a new tab</a><br>
+	type <strong>Step 2</strong>. Click on the left hand box on the whiteboard page and type in the following commands.<div class="command">background hill<br>draw mule</div>
+	type Your whiteboard should now look something like this:
+	image img/lesson3a.jpg
+	type <strong>Step 3</strong>. Now we can target the icon and position it on the page using the margin and float commands. Add the following code to your whiteboard: <div class="command">target mule<br>float centre<br>margin top 200</div>
+	type <strong>Step 4</strong>. OK now we can make the character dance by adding the following code: <div class="command">dance</div>
+	type <strong>Step 5</strong>. Lets make the icon flash as well, add the following code: <div class="command">flash</div>
+	type <strong>Step 6</strong>. Reload the code and you should end up with a page like this:
+	image img/lesson3b.jpg
+    type <strong>Step 7</strong>. Lets change the background now. Choose a different one from the <a href="http://childscript.com/img/backgrounds.jpg" target="_blank">list of backgrounds here</a>. On the first line replace the word hill with whichever background you want.<br>
+    type <strong>Step 8</strong>. Now why not choose another icon to replace the mule. You can see a <a href="http://childscript.com/img/icons.jpg" target="_blank">list of all the icons here</a>. Simply choose an icon and replace the word mule with whatever your icon is called on lines 3 and 4.<br>
+  } else if gets.load equals lesson4 {
+    target #lessonspage
+	title Lesson 4 - Working with code blocks
+	place div lessoncontent
+    padding 0px 40px
+	type <strong>Step 1</strong>. In this lesson we are going to work through some different types of code blocks. Code blocks are used to make coding more simple and control the flow of a computer programme. We are going to look at code blocks in if statements and also a code block within a function. Start by opening up a new whiteboard session <a href="whiteboard.htm?clear=1" target="_blank">Click here to open in a new tab</a><br>
+	type <strong>Step 2</strong>. Click on the left hand box on the whiteboard page and type in the following commands.<div class="command">ask mypassword Please enter a password<br>if mypassword equals qwerty123<br>&nbsp\;&nbsp\;type Access Granted<br>else<br>&nbsp\;&nbsp\;type Access Denied<br>end if</div>
+	type <strong>Step 3</strong>. Notice how there are two spaces before each type command. This brings each code block out from the main code and makes the programme look more neat and tidy. Reload the code and you should get a pop up box asking for a password. If you enter qwerty123 the page will say access granted and if you put in a wrong password it will say access denied. You have effectively written two blocks of code and one will be run when the if condition is met, the other (after the else command) will run if the condition is not met. 
+	image img/lesson4b.jpg
+	italic <span style="color: green">A code block is a set of instructions telling the computer what to do, literally it is a block of code. In this example we place a conditional if statement. If the condition is met the first block of code will run. If the condition is not met the second block of code will run (after the else command).</span><br>
+	type <strong>Step 4</strong>. OK now we have a password protected code block lets create a function to do something cool only if the password is correct. A function is a block of code that is stored in the computers memory until you start it. A function will not run straight away but can be called multiple times from anywhere else in the programme. Lets build an example to demonstrate this. Add the following code to <strong>the top</strong> of your programme (we have to add it to the top because we need to tell the computer about the function before we run it):
+	type <div class="command">function secret<br>&nbsp\;&nbsp\;type this is my secret function<br>&nbsp\;&nbsp\;draw treasure<br>end function</div>
+	type <strong>Step 5</strong>. If you reload the code now you will notice that nothing new happens. What we need to do is call the new function or make it run. We will do this only if the password is correct. So lets call the function by typing the following command after the 3rd line "type Access Granted"
+	type <div class="command">start secret</div>
+	type <strong>Step 6</strong>. Reload the code and you should now be asked for a password. If you get the password right it will say Access Granted and then run the function we just created typing some text and drawing a little picture of some treasure like below:
+	image img/lesson4a.jpg
+  } else if gets.load equals lesson5 {
+    target #lessonspage
+	title Lesson 5 - Building a search engine
+	place div lessoncontent
+    padding 0px 40px
+	type <strong>Step 1</strong>. Google is the worlds leading search engine. First built in 1998 it now processes a billion search results a day. Lets go ahead and build our own custom Google Search Engine. Start by opening up a new whiteboard session <a href="whiteboard.htm?clear=1" target="_blank">Click here to open in a new tab</a><br>
+	type <strong>Step 2</strong>. Click on the left hand box on the whiteboard page and type in the following commands.<div class="command">title My Google<br>formfield text #searchform<br>button Search<br>&nbsp\;&nbsp\;target #searchform<br>&nbsp\;&nbsp\;getvalue myvariable<br>&nbsp\;&nbsp\;setstring mylink "https://google.com/#q="+myvariable<br>&nbsp\;&nbsp\;visit new &#36\;mylink<br>end button</div>
+	type <strong>Step 3</strong>. You don't have to call it My Google, you can name your search engine what you want just remember to keep the title function as the first word of the line. Notice how there are two spaces before each command between the button and end button function. This is because this is a separate code block that only runs when the button is pressed. Be careful when entering the setstring command as the google URL is a little bit tricky andyou have to get the speech marks and symbols in the right place.<br>
+	italic <span style="color: green">Note: You can break down the URL in to parts. The https:// is protocol and the S on the end means it is a secured connection. The google.com is the domain name. The / is the directory or folder, note normally this would be followed by something like index.htm or mypage.html which is the page or file, that isn't here because we are targeting the main page for Google. The rest of URL is a page query which is a request for information to that page. So if you work from left to right you have a domain name which leads to a webserver or remote computer. Then the directory (folder) and page address which leads to a web page which is just a file on that server. Then a query which is processed by that page.</span><br><br>
+	type Click reload and you should be presented with your own search engine like below:
+	image img/lesson5a.jpg
+	type <strong>Step 4</strong>. Go ahead and try it out. You simply place your search term in the form field and click the Search button.<br>
+	type <strong>Step 5</strong>. What a lot of people don't know is that Google has built in advanced search operators which you can use to make your searches more powerful. Lets add a link to our search engine so we can see these when we want.
+	type <div class="command">target reset<br>newline<br>link Advanced https://support.google.com/websearch/answer/2466433</div>
+	type <strong>Step 6</strong>. First we do a target reset so we are targeting the main page again. Then we add a newline or line break. We then add a link to Googles search help page. You can see there are a lot of different things you can do within a search query. The most helpful ones are - (minus symbol) which will remove any results containing what you put in after the minus. A * (star) which is used as a wildcard and can be any word. site:http://instagram.com query here, is another good one which lets you bring up search results for only one site. Try some advanced search terms in your new search engine. You can even publish it to the web if you like and use it again whenever you want.
+	image img/lesson5b.jpg
+  } else if gets.load equals lesson6 {
+    target #lessonspage
+	title Lesson 6 - Dealing with data
+	place div lessoncontent
+    padding 0px 40px
+	type <strong>Step 1</strong>. In this lesson we are going to build a database add users and then extract information from the database. Start by opening up a new whiteboard session <a href="whiteboard.htm?clear=1" target="_blank">Click here to open in a new tab</a><br>
+	type <strong>Step 2</strong>. Click on the left hand box on the whiteboard page and type in the following commands.<div class="command">newobject mydb<br>newobject mydb.user1<br>set mydb.user1.name John<br>set mydb.user1.email john@gmail.com</div>
+	type So first we are setting up a new object called mydb (db is just short for database). Then we add another object which will be the first user. We then use the set function to set data for each user including name and email. The set command always works with the function variable info. i.e. set myvariable Text. So the variables we are setting are the name and email address for user1 in the database.<br>
+	type <strong>Step 3</strong>. Now lets add a second user the same way we added the first. You can change the names and email addresses if you like.
+	type <div class="command">newobject mydb.user2<br>set mydb.user2.name Claire<br>set mydb.user2.email claire@hotmail.com</div>
+	type <strong>Step 4</strong>. We have now set up a database with two users you can add more as  you like later on. Now let's try extracting some information from the database. We will set a title for the page and then use a foreach loop to go through every user in the database.
+	type <div class="command">title My Friends<br>foreach mydb as user<br>&nbsp\;&nbsp\;type &#36\;user.name can be contacted at &#36\;user.email<br>end foreach</div>
+	type <strong>Step 5</strong>. Now lets reload the page and see if the data has been loaded in and out of the database. If you have no bugs you should be presented with output like the below screenshot.
+	image img/lesson6a.jpg
+	type <strong>Step 6</strong>. Try adding other users or adding more fields to the database. Expand the database with the information you want to store and use. Databases are used a lot throughout the web, you can read about what information a website is collecting about it's users in the privacy policy.
+  } else if gets.load equals lesson7 {
+    target #lessonspage
+	title Lesson 7 - Creating a web page tool bar
+	place div lessoncontent
+    padding 0px 40px
+	type <strong>Step 1</strong>. This lesson will guide you through making a tool bar for a web page with links to other sections of the page/site. Start by opening up a new whiteboard session <a href="whiteboard.htm?clear=1" target="_blank">Click here to open in a new tab</a><br>
+	type <strong>Step 2</strong>. Click on the left hand box on the whiteboard page and type in the following commands.<div class="command">place box #mytoolbar<br>link Skateboards #skateboards<br>link Tricks List #tricks<br>link Pros #pros</div>
+	type Your whiteboard should now look something like this:
+	image img/lesson7a.jpg
+	type We have created a box, also known in web programming as a div and placed three links inside it. Now lets add some styling to make it look like a toolbar.<br>
+	type <strong>Step 3</strong>. Add the following code to your whiteboard: <div class="command">background grey<br>lineheight 30px<br>fontweight bold<br>margin 10</div>
+	type So what this code does is set the background of the new box/div to grey. Sets the lineheight of box to 30 pixels which will be enough to hold the buttons. Using lineheight rather than just the height command means that the buttons will be vertically in the middle of the box. The font is then set to bold using the fontweight command and a 10 pixel margin is placed around the outside of the box.<br>
+	type <strong>Step 4</strong>. Now lets add some style to the individual links and turn them into buttons. You target the links within a box/div by adding :a to the target.
+	type <div class="command">target #mytoolbar:a<br>margin 1<br>padding 5<br>colour black<br>background #EEE</div>
+	type This code first targets the links inside the box. Then we place a 1 pixel margin around each button and set the inside padding of each button to 5 pixels. Remember that margin is a gap on the outside of the target and padding is a gap on the inside. The font colour is then set to black and the background is set to a light grey. The light grey is specified as a RGB value (Red Green Blue). This starts with a # and then a value for each colour ranging from 0-F i.e. the complete range from no colour to full colour is 0,1,2,3,4,5,6,7,8,9,A,B,C,D,E,F. So solid red with no other colour is #F00 because the red value is set to F full and the other colours are set to zero. Solid green is #0F0 and solid blue is #00F. If you want to mix colours you can try mixing full red with a little bit of blue to get pink for instance with #F07. Try changing this value to something other than boring grey. If the colour is too dark you might have to change the colour of the text on the line above.<br>
+	type <strong>Step 5</strong>. Reload the code and you should end up with a toolbar like this:
+	image img/lesson7b.jpg
+    type <strong>Step 6</strong>. Why don't we make the links go somewhere? Let's first reset the target. We do this because we are currently targeting the toolbar and instead of adding content there we want to add it to the main page. We then place our first box/div and call it #skateboards. In step two we created a link to this #skateboards so now we must create a div called #skateboards so the link goes to the correct place. Note that the hashtag (also known as div ID) is case sensitive and should be all one word. <span style="color: red">Make sure it matches the hashtag in step 2 exactly</span> We can then give it a title, border and write some text in the box:
+	type <div class="command">target reset<br>place div #skateboards<br>border 1<br>title Skateboards Page<br>type write whatever you want here, just dont press enter without entering another type command.</div>
+	type <strong>Step 7</strong>. Lets give the box a really big margin so we can move it down the page and add the second box:
+	type <div class="command">margin 300px 10px<br>target reset<br>place div #tricks<br>border 1<br>title Tricks List<br>type You can list all the tricks like kick flips and 360's here.<br>margin 300px 10px</div>
+	type <strong>Step 8</strong>. Let's turn the last button into an external link to another website. So on line 4 of your code where it says "link Pros #pros" change that to:
+	type <div class="command">link Instagram http://instagram.com</div>
+	type <strong>Step 9</strong>. Reload the code or publish the web page and test each link. The first two buttons should scroll the page down to the boxes on the web page you have designed and the 3rd should lead to instagram because we put in an external address.
+	image img/lesson7c.jpg
+  }  
+}
+</script>
+<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+<div class="container">
+  <!-- section menu -->
+  <section class="menu" id="aboutmenu">
+    <div class="menu-content">
+    <div class="logo">ChildScript.com</div>
+      <ul id="menu">
+        <li><a href="index.htm">Home</a></li>
+        <li><a href="documentation.htm">Docs</a></li>
+        <li><a href="whiteboard.htm">Whiteboard</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- section lessonslist -->
+  <section class="lessonslist" id="lessonslist">
+	  <div class="content">
+		<h1>Lessons</h1>
+		<hr/>
+	
+		<div class="lessonbox">
+			<a href="lessons.htm?load=lesson1">
+				<div class="lessonboxt3">Lesson 1</div>
+				<img src="img/lesson1icon.jpg" class="lessonboximg" />
+			<div class="lessonboxcontainer">
+				<span class="lessonboxt1">Getting</span> <span class="lessonboxt2">Started</span>
+			</a>
+				<div class="small">Basics<br><br>Take your first steps into the world of programming as you learn some simple functions to control the output of a computer programme.</div>
+				<div class="lessonlinks">
+					<a href="lessons.htm?load=lesson1" target="_blank"><img class="boxicon" src="img/iconlesson.png" /> Start Lesson</a><br>
+					<a href="whiteboard.htm?load=lesson1" target="_blank"><img class="boxicon" src="img/iconwhiteboard.png" /> Whiteboard Example</a><br>
+					<a href="lessonplans/ChildScriptKS2Lesson1.pdf" target="_blank"><img class="boxicon" src="img/iconpdf.png" /> Lesson Plan PDF</a>
+				</div>
+			</div>
+		</div>
+		<div class="lessonbox">
+			<a href="lessons.htm?load=lesson2">
+				<div class="lessonboxt3">Lesson 2</div>
+				<img src="img/lesson2icon.jpg" class="lessonboximg" />
+			<div class="lessonboxcontainer">
+				<span class="lessonboxt1">Creating</span> <span class="lessonboxt2">Your First Web Page</span>
+			</a>
+				<div class="small">Basics<br><br>Build your very first web page and learn to build the code which makes the world wide web run.</div>
+				<div class="lessonlinks">
+					<a href="lessons.htm?load=lesson2" target="_blank"><img class="boxicon" src="img/iconlesson.png" /> Start Lesson</a><br>
+					<a href="whiteboard.htm?load=lesson2" target="_blank"><img class="boxicon" src="img/iconwhiteboard.png" /> Whiteboard Example</a><br>
+					<a href="lessonplans/ChildScriptKS2Lesson2.pdf" target="_blank"><img class="boxicon" src="img/iconpdf.png" /> Lesson Plan PDF</a>
+				</div>
+			</div>
+		</div>
+		<div class="lessonbox">
+			<a href="lessons.htm?load=lesson3">
+				<div class="lessonboxt3">Lesson 3</div>
+				<img src="img/lesson3icon.jpg" class="lessonboximg" />
+			<div class="lessonboxcontainer">
+				<span class="lessonboxt1">Making</span> <span class="lessonboxt2">Icons Dance</span>
+			</a>
+				<div class="small">Basics<br><br>Set a background for your page and choose an icon to make dance around.</div>
+				<div class="lessonlinks">
+					<a href="lessons.htm?load=lesson3" target="_blank"><img class="boxicon" src="img/iconlesson.png" /> Start Lesson</a><br>
+					<a href="whiteboard.htm?load=lesson3" target="_blank"><img class="boxicon" src="img/iconwhiteboard.png" /> Whiteboard Example</a><br>
+					<a href="lessonplans/ChildScriptKS2Lesson3.pdf" target="_blank"><img class="boxicon" src="img/iconpdf.png" /> Lesson Plan PDF</a>
+				</div>
+			</div>
+		</div>
+		<div class="lessonbox">
+			<a href="lessons.htm?load=lesson4">
+				<div class="lessonboxt3">Lesson 4</div>
+				<img src="img/lesson4icon.jpg" class="lessonboximg" />
+			<div class="lessonboxcontainer">
+				<span class="lessonboxt1">Working</span> <span class="lessonboxt2">With Code Blocks</span>
+			</a>
+				<div class="small">Basics<br><br>Create blocks of code which can be reused to make the flow of a programme work more efficiently.</div>
+				<div class="lessonlinks">
+					<a href="lessons.htm?load=lesson4" target="_blank"><img class="boxicon" src="img/iconlesson.png" /> Start Lesson</a><br>
+					<a href="whiteboard.htm?load=lesson4" target="_blank"><img class="boxicon" src="img/iconwhiteboard.png" /> Whiteboard Example</a><br>
+					<a href="lessonplans/ChildScriptKS2Lesson4.pdf" target="_blank"><img class="boxicon" src="img/iconpdf.png" /> Lesson Plan PDF</a>
+				</div>
+			</div>
+		</div>
+		<div class="lessonbox">
+			<a href="lessons.htm?load=lesson5">
+				<div class="lessonboxt3">Lesson 5</div>
+				<img src="img/lesson5icon.jpg" class="lessonboximg" />
+			<div class="lessonboxcontainer">
+				<span class="lessonboxt1">Building</span> <span class="lessonboxt2">A Search Engine</span>
+			</a>
+				<div class="small">Basics<br><br>Build a short form search engine and load Google results. Investigate advanced search operators.</div>
+				<div class="lessonlinks">
+					<a href="lessons.htm?load=lesson5" target="_blank"><img class="boxicon" src="img/iconlesson.png" /> Start Lesson</a><br>
+					<a href="whiteboard.htm?load=lesson5" target="_blank"><img class="boxicon" src="img/iconwhiteboard.png" /> Whiteboard Example</a><br>
+					<a href="lessonplans/ChildScriptKS2Lesson5.pdf" target="_blank"><img class="boxicon" src="img/iconpdf.png" /> Lesson Plan PDF</a>
+				</div>
+			</div>
+		</div>
+		<div class="lessonbox">
+			<a href="lessons.htm?load=lesson6">
+				<div class="lessonboxt3">Lesson 6</div>
+				<img src="img/lesson6icon.jpg" class="lessonboximg" />
+			<div class="lessonboxcontainer">
+				<span class="lessonboxt1">Dealing</span> <span class="lessonboxt2">With Data</span>
+			</a>
+				<div class="small">Basics<br><br>Add users to a database and then extract information about them and display on a page</div>
+				<div class="lessonlinks">
+					<a href="lessons.htm?load=lesson6" target="_blank"><img class="boxicon" src="img/iconlesson.png" /> Start Lesson</a><br>
+					<a href="whiteboard.htm?load=lesson6" target="_blank"><img class="boxicon" src="img/iconwhiteboard.png" /> Whiteboard Example</a><br>
+					<a href="lessonplans/ChildScriptKS2Lesson6.pdf" target="_blank"><img class="boxicon" src="img/iconpdf.png" /> Lesson Plan PDF</a>
+				</div>
+			</div>
+		</div>
+		<div class="lessonbox">
+			<a href="lessons.htm?load=lesson7">
+				<div class="lessonboxt3">Lesson 7</div>
+				<img src="img/lesson7icon.jpg" class="lessonboximg" />
+			<div class="lessonboxcontainer">
+				<span class="lessonboxt1">Build</span> <span class="lessonboxt2">A Tool Bar</span>
+			</a>
+				<div class="small">Basics<br><br>Create links and then turn them into a working tool bar for your site.</div>
+				<div class="lessonlinks">
+					<a href="lessons.htm?load=lesson7" target="_blank"><img class="boxicon" src="img/iconlesson.png" /> Start Lesson</a><br>
+					<a href="whiteboard.htm?load=lesson7" target="_blank"><img class="boxicon" src="img/iconwhiteboard.png" /> Whiteboard Example</a><br>
+					<a href="lessonplans/ChildScriptKS2Lesson7.pdf" target="_blank"><img class="boxicon" src="img/iconpdf.png" /> Lesson Plan PDF</a>
+				</div>
+			</div>
+		</div>
+
+
+		<h1>Videos</h1>
+		<hr/>
+		
+		<div class="video">
+			<h2>Creating a food blog in 13 mins</h2><br>
+			<a href="news.htm?page=foodblogvideo"><img src="img/foodblogvideo.jpg" /></a> 
+			<p>In this video we will create a food blog website using only childscript. Then we will point a domain name at the published website.<p>
+		</div>
+		<div class="video">
+			<h2>Story Time with Tinker Bell</h2><br>
+			<a href="news.htm?page=storytimevideo"><img src="img/storytimevideo.jpg" /></a> 
+			<p>Publish your own story to the web. We place backgrounds icons and speach bubbles then use code recordings to tell your story.<p>
+		</div>
+		<div class="video">
+			<h2>Create a Funny Meme</h2><br>
+			<a href="news.htm?page=memevideo"><img src="img/memevideo.jpg" /></a> 
+			<p>Create funny memes to share with your friends. Help fill the social networks up with pictures of pets.<p>
+		</div>
+		
+		<div class="morelessons">
+			<img src="img/lessons.jpg" alt="childscript lessons" />
+		</div>
+		
+	</div>
+  </section>
+  
+  <!-- section lessonspage -->
+  <section class="lessonspage" id="lessonspage"></section>
+  
+	<!-- Footer -->
+    <section class="footer">
+        <div class="logo">ChildScript</div>
+        <div class="menu-footer">
+          <a href="index.htm#home">Home</a>
+          <a href="index.htm#menu">About</a>
+          <a href="whiteboard.htm?noads=1">Whiteboard</a>
+          <a href="lessons.htm">Lessons</a>
+          <a href="index.htm#documentation">Documentation</a>
+		  <a href="lessonplans/ChildScriptQuickStartGuide.pdf">Quick Start Guide</a>
+		  <a href="news.htm">News</a>
+		  <a href="contact.php">Contact</a>
+		  <br /><br />
+		  <i><a href="contact.php">We want your feedback, click here to report bugs or make suggestions</a></i>
+        </div>
+        <div class="copyright">© 2015-<span id="_this-year"></span> <script>document.getElementById('_this-year').innerHTML = new Date().getFullYear();</script>. All Rights Reserved</div>
+    </section>    
+	<div id="feedbackbutton"><a href="contact.php">Feedback</a></div>
+
+</div>
+
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-48537439-8', 'auto');
+  ga('send', 'pageview');
+
+</script>
+</body>
+</html>
